@@ -109,16 +109,32 @@
     var loader = new THREE.TextureLoader();
     var disc = new THREE.Mesh(
       new THREE.CircleGeometry(1.5, 72),
-      new THREE.MeshBasicMaterial({ color: 0xffffff })
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
     );
     group.add(disc);
 
+    var texCache = {}, preloaded = false;
     function setTexture(n) {
+      if (texCache[n]) {
+        disc.material.map = texCache[n]; disc.material.needsUpdate = true; return;
+      }
       loader.load(DISHES[n].tex, function (t) {
         t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-        disc.material.map = t;
-        disc.material.needsUpdate = true;
+        texCache[n] = t;
+        if (n === i) { disc.material.map = t; disc.material.needsUpdate = true; }
+        /* once the first dish is in, fetch the rest quietly so a tap never shows an empty plate */
+        if (!preloaded) {
+          preloaded = true;
+          DISHES.forEach(function (d, k) {
+            if (k === n) return;
+            loader.load(d.tex, function (tt) {
+              tt.colorSpace = THREE.SRGBColorSpace;
+              tt.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+              texCache[k] = tt;
+            });
+          });
+        }
       });
     }
     setTexture(0);
@@ -215,6 +231,8 @@
       if (!drag) { targetSpin += velX * dt * 0.06; velX *= 0.94; targetSpin += 0.0007 * dt; }
       spin += (targetSpin - spin) * 0.09;
       group.rotation.y = spin;
+      /* the plate sways with the spin rather than turning its back to you */
+      disc.rotation.y = -spin + Math.sin(spin * 0.5) * 0.5;
       group.rotation.x = Math.sin(spin * 0.6) * 0.06;
       ring2.rotation.z = spin * 0.5;
 
