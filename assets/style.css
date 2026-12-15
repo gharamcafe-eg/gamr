@@ -76,7 +76,11 @@ i{font-style:normal}
 .shead__note{max-width:48ch;font-size:clamp(14px,1.05vw,16px);color:var(--paper-dim)}
 
 /* ---------- photo rail: the appetite ---------- */
-.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px);padding:0 var(--pad)}
+.rail{padding:0 var(--pad)}
+.rail__hero{position:relative;display:block;border:0;padding:0;background:var(--ink2);cursor:pointer;overflow:hidden;text-align:start;color:inherit;font-family:inherit;width:100%}
+.rail__hero img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rail__hero:hover img{transform:scale(1.03)}
+.rail__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px);margin-top:clamp(8px,1.4vw,18px)}
 .rail__card{position:relative;display:block;border:0;padding:0;background:var(--ink2);cursor:pointer;overflow:hidden;
   text-align:start;color:inherit;font-family:inherit}
 .rail__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -84,9 +88,13 @@ i{font-style:normal}
 .rail__cap{position:absolute;inset:auto 0 0 0;padding:16px 16px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
   background:linear-gradient(to top,rgba(10,9,7,.9),transparent)}
 .rail__name{font-family:var(--amiri);font-size:clamp(19px,2vw,26px);line-height:1.2}
+.rail__hero .rail__name{font-size:clamp(26px,3.2vw,44px)}
+.rail__hero .rail__price{font-size:clamp(17px,1.6vw,22px)}
+.rail__hero .rail__cap{padding:clamp(16px,3vw,34px)}
 .rail__price{font-size:clamp(15px,1.3vw,17px);color:var(--brass-hi);font-feature-settings:"tnum" 1}
 @media(max-width:760px){
-  .rail{grid-template-columns:1fr;gap:10px}
+  .rail__hero img{aspect-ratio:16/11}
+  .rail__row{grid-template-columns:1fr;gap:10px}
   .rail__card img{aspect-ratio:16/10}
 }
 

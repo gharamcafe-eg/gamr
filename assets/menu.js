@@ -15,12 +15,17 @@
       ['warak','بالزيت والليمون'],['bread','من الفرن، طالع سخن']]}
   ];
   var FEATURE = ['mixed','ribs','kebab'];
-  rail.innerHTML = FEATURE.map(function(id){
+  var big = D[FEATURE[0]];
+  var bigHTML = big ? '<button class="rail__hero" data-dish="'+FEATURE[0]+'" aria-label="'+big.name+'">'+
+      '<img src="img/platter.jpg" alt="'+big.alt+'" width="1500" height="1050" loading="eager" decoding="async">'+
+      '<span class="rail__cap"><span class="rail__name">'+big.name+'</span><span class="rail__price">'+big.price+'</span></span></button>' : '';
+  var smallHTML = FEATURE.slice(1).map(function(id){
     var d = D[id]; if (!d) return '';
     return '<button class="rail__card" data-dish="'+id+'" aria-label="'+d.name+'">'+
-      '<img src="img/dishes/'+id+'.jpg" alt="'+d.alt+'" width="480" height="600" loading="'+(id==='mixed'?'eager':'lazy')+'" decoding="async">'+
+      '<img src="img/dishes/'+id+'.jpg" alt="'+d.alt+'" width="480" height="600" loading="lazy" decoding="async">'+
       '<span class="rail__cap"><span class="rail__name">'+d.name+'</span><span class="rail__price">'+d.price+'</span></span></button>';
   }).join('');
+  rail.innerHTML = bigHTML + '<div class="rail__row">' + smallHTML + '</div>';
   groups.innerHTML = GROUPS.map(function(g){
     var rows = g.ids.map(function(p){
       var id=p[0], short=p[1], d=D[id]; if(!d) return '';
