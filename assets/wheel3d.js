@@ -152,11 +152,11 @@ function materials() {
     emissive: 0x240f05, emissiveIntensity: 0.55
   });
   const M = {
-    plate: S({ color: 0x15100c, roughness: 0.42, metalness: 0.28, bumpMap: plateTex(), bumpScale: 0.015 }),
+    plate: S({ color: 0x241c16, roughness: 0.5, metalness: 0.22, bumpMap: plateTex(), bumpScale: 0.015 }),
     plateIn: S({ color: 0x1b1511, roughness: 0.55, metalness: 0.22 }),
     brass: S({ color: 0xc09a55, roughness: 0.28, metalness: 0.95 }),
     glow: new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.34 }),
-    ao: new THREE.MeshBasicMaterial({ map: aoTexture(), transparent: true, opacity: 0.55, depthWrite: false }),
+    ao: new THREE.MeshBasicMaterial({ map: aoTexture(), transparent: true, opacity: 0.38, depthWrite: false }),
     meat: grill('mixed', 0xffe8cf),
     mixed: grill('mixed', 0xffe4c8),
     chicken: grill('chicken', 0xfff4e4),
@@ -168,7 +168,7 @@ function materials() {
     sauce: S({ color: 0x5c170e, roughness: 0.22, metalness: 0.04 }),
     sauceHi: S({ color: 0x8e2a16, roughness: 0.08, metalness: 0.1 }),
     saucePool: S({ color: 0x521208, roughness: 0.1, metalness: 0.06 }),
-    cream: S({ color: 0xd6c5a4, roughness: 0.5, metalness: 0.0 }),
+    cream: S({ color: 0xc3b294, roughness: 0.55, metalness: 0.0 }),
     cup: S({ color: 0x2b2420, roughness: 0.38, metalness: 0.18 }),
     rice: S({ color: 0xd9c8a4, roughness: 0.7 }),
     herb: S({ color: 0x3d5527, roughness: 0.85 }),
@@ -448,12 +448,12 @@ function saucePool(M, x, z, s, rot) {
 function tomatoHalf(M, x, z, rot, s) {
   const g = new THREE.Group();
   const skin = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), M.tomato);
-  skin.scale.set(0.15, 0.105, 0.15);
-  skin.position.y = 0.085;
+  skin.scale.set(0.115, 0.075, 0.115);
+  skin.position.y = 0.062;
   g.add(skin);
-  const face = new THREE.Mesh(new THREE.CircleGeometry(0.148, 24), M.tomatoFace);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.112, 24), M.tomatoFace);
   face.rotation.x = -Math.PI / 2;
-  face.position.y = 0.135;
+  face.position.y = 0.098;
   g.add(face);
   g.position.set(x, 0.02, z);
   g.rotation.y = rot || 0;
@@ -463,16 +463,16 @@ function tomatoHalf(M, x, z, rot, s) {
 
 function onionWedge(M, x, z, rot, s) {
   const g = new THREE.Group();
-  const shell = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 7, 14, Math.PI * 0.85), M.onion);
+  const shell = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.036, 7, 14, Math.PI * 0.8), M.onion);
   shell.rotation.x = Math.PI / 2;
   shell.rotation.z = 0.4;
   g.add(shell);
-  const inner = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.04, 6, 12, Math.PI * 0.8), M.onionIn);
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.026, 6, 12, Math.PI * 0.75), M.onionIn);
   inner.rotation.x = Math.PI / 2;
   inner.rotation.z = 0.5;
   inner.position.y = 0.02;
   g.add(inner);
-  g.position.set(x, 0.045, z);
+  g.position.set(x, 0.03, z);
   g.rotation.y = rot || 0;
   g.scale.setScalar(s || 1);
   return g;
@@ -546,9 +546,10 @@ function herbs(M, n, seed) {
 function dishMixed(M) {
   const g = platter(M);
   const r = rnd(77);
-  g.add(skewer(M, { z: -0.44, kind: 'chicken', n: 5, rotY: 0.05, seed: 9, len: 1.62 }));
-  g.add(skewer(M, { z: 0.02, kind: 'meat', n: 5, rotY: -0.02, seed: 4, len: 1.7 }));
-  g.add(skewer(M, { z: 0.44, kind: 'meat', n: 4, rotY: 0.03, seed: 24, len: 1.5 }));
+  g.add(skewer(M, { z: -0.56, kind: 'chicken', n: 5, rotY: 0.05, seed: 9, len: 1.58 }));
+  g.add(skewer(M, { z: -0.12, kind: 'meat', n: 5, rotY: -0.02, seed: 4, len: 1.7 }));
+  g.add(skewer(M, { z: 0.30, kind: 'meat', n: 5, rotY: 0.03, seed: 24, len: 1.66 }));
+  g.add(skewer(M, { z: 0.66, kind: 'kofta', n: 3, rotY: -0.04, seed: 33, len: 1.3, scale: 0.2 }));
   for (let i = 0; i < 4; i++) {
     const lp = lambPiece(M, 300 + i * 7, r);
     lp.position.set(-0.34 + i * 0.24, 0.05, -0.16 + (r() - 0.5) * 0.22);
@@ -556,11 +557,11 @@ function dishMixed(M) {
   }
   g.add(finger(M, 411, 0.34, 0.14, 0.4, 0.19));
   g.add(finger(M, 412, 0.52, -0.05, -0.3, 0.17));
-  g.add(tomatoHalf(M, -0.52, 0.52, 0.6, 0.95));
-  g.add(onionWedge(M, 0.46, 0.52, -0.5, 0.95));
-  g.add(bread(M, -0.58, -0.5, 0.3, 0.9));
-  g.add(saucePool(M, 0.30, 0.56, 0.9, 0.3));
-  g.add(ramekin(M, M.cream, -0.16, 0.62, 0.82));
+  g.add(tomatoHalf(M, -0.66, 0.22, 0.6, 0.95));
+  g.add(onionWedge(M, 0.66, 0.10, -0.5, 0.95));
+  g.add(bread(M, -0.62, -0.28, 0.3, 0.9));
+  g.add(saucePool(M, 0.52, -0.34, 0.8, 0.3));
+  g.add(ramekin(M, M.cream, -0.30, 0.62, 0.78));
   g.add(herbs(M, 20, 11));
   g.add(grains(M, 10, 0.82, 0.94, 7));
   return g;
