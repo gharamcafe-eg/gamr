@@ -137,12 +137,13 @@ i{font-style:normal}
 
 /* ---------- craft ---------- */
 .craft{position:relative;background:#080706;padding:clamp(72px,11vw,150px) var(--pad)}
-.craft__in{position:relative;z-index:2;display:flex;flex-direction:column;gap:16px;max-width:720px}
+.craft__in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;max-width:var(--max);margin:0 auto}
+.craft__lead{display:flex;flex-direction:column;gap:16px}
 .craft__in p{color:#D8CFC0;font-size:clamp(16px,1.25vw,18px);line-height:1.75;max-width:44ch}
-.craft__list{list-style:none;margin:12px 0 0;padding:0;max-width:420px}
+.craft__list{list-style:none;margin:0;padding:0;max-width:none;justify-self:stretch;text-align:right}
 .craft__list li{padding:12px 0;border-top:1px solid rgba(244,238,227,.22);font-size:15px;color:#F4EEE3}
 .h2{font-family:var(--amiri);font-weight:400;font-size:clamp(26px,3.2vw,42px);line-height:1.25}
-@media(max-width:760px){.craft__list li{font-size:14px}}
+@media(max-width:760px){.craft__in{grid-template-columns:1fr;gap:26px;align-items:start}.craft__list{max-width:none}.craft__list li{font-size:14px}}
 
 /* ---------- visit ---------- */
 .visit{border-top:1px solid var(--line)}
