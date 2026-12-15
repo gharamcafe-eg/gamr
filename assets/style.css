@@ -782,13 +782,14 @@ ul{padding:0; margin:0; list-style:none}
 /* order section, desktop: the plate on one side, name, price and the one action beside it */
 @media (min-width:900px){
   .order__grid{
-    grid-template-columns:minmax(0,1fr) minmax(250px,.6fr);
-    gap:clamp(16px, 2.4vw, 38px);
+    grid-template-columns:minmax(0,1.05fr) minmax(260px,.46fr);
+    gap:clamp(18px, 2.6vw, 48px);
     align-items:center;
-    max-width:1040px;
+    max-width:1240px;
     margin-inline:auto;
   }
-  .stage__ticks{width:min(70%, 430px)}
+  .stage{height:clamp(440px, 68svh, 660px)}
+  .stage__ticks{width:min(84%, 560px)}
   .order__head{display:block; margin-bottom:clamp(16px,2.4vw,28px)}
   .order__head .order__note{justify-self:start; margin-top:10px; max-width:44ch}
   .order__col{align-items:flex-start; text-align:start; padding-top:0}

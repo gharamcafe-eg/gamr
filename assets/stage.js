@@ -222,6 +222,8 @@
       renderer.setSize(r.width, r.height, false);
       cam.aspect = r.width / r.height;
       cam.fov = r.width < 640 ? 46 : 38;
+      /* on a wide screen the plate has room to be the subject, so come closer */
+      cam.position.z = r.width > 900 ? 4.4 : 5.7;
       cam.updateProjectionMatrix();
     }
     size();
