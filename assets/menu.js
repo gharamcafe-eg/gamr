@@ -14,7 +14,7 @@
       ['tahini','بالليمون'],['baba','باذنجان مشوي على الفحم'],['salad','طماطم وخيار وبصل'],
       ['warak','بالزيت والليمون'],['bread','من الفرن، طالع سخن']]}
   ];
-  var FEATURE = ['mixed','ribs','kebab'];
+  var FEATURE = ['mixed','ribs','kebab','chicken'];
   var big = D[FEATURE[0]];
   var bigHTML = big ? '<button class="rail__hero" data-dish="'+FEATURE[0]+'" aria-label="'+big.name+'">'+
       '<img src="img/platter.jpg" alt="'+big.alt+'" width="1500" height="1050" loading="eager" decoding="async">'+
