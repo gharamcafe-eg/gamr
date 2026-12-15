@@ -30,6 +30,9 @@ i{font-style:normal}
   transition:background .2s,transform .2s}
 .pill:hover{background:var(--brass-hi)}
 @media(max-width:760px){
+  .hero{height:82svh}
+  .statement{font-size:clamp(27px,7.4vw,42px)}
+  .hero__img{object-position:50% 42%}
   .top{height:58px;gap:12px}
   .mark__word{font-size:24px}
   .nav{display:none}
