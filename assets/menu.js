@@ -14,19 +14,19 @@
       ['tahini','بالليمون'],['baba','باذنجان مشوي على الفحم'],['salad','طماطم وخيار وبصل'],
       ['warak','بالزيت والليمون'],['bread','من الفرن، طالع سخن']]}
   ];
-  var FEATURE = ['mixed','ribs','kebab','chicken'];
+  var FEATURE = ['mixed','kebab','kofta','chicken'];
   var big = D[FEATURE[0]];
   var bigHTML = big ? '<button class="rail__hero" data-dish="'+FEATURE[0]+'" aria-label="'+big.name+'">'+
-      '<img src="img/platter.jpg" alt="'+big.alt+'" width="1500" height="1050" loading="eager" decoding="async">'+
+      '<img src="img/wide-grill.jpg" alt="'+big.alt+'" width="1800" height="771" loading="eager" decoding="async">'+
       '<span class="rail__cap"><span class="rail__name">'+big.name+'</span><span class="rail__price">'+big.price+'</span></span></button>' : '';
   var smallHTML = FEATURE.slice(1).map(function(id){
     var d = D[id]; if (!d) return '';
     return '<button class="rail__card" data-dish="'+id+'" aria-label="'+d.name+'">'+
-      '<img src="img/dishes/'+id+'.jpg" alt="'+d.alt+'" width="480" height="600" loading="lazy" decoding="async">'+
+      '<img src="img/d/'+id+'-2.jpg" alt="'+d.alt+'" width="640" height="400" loading="lazy" decoding="async">'+
       '<span class="rail__cap"><span class="rail__name">'+d.name+'</span><span class="rail__price">'+d.price+'</span></span></button>';
   }).join('');
   rail.innerHTML = bigHTML + '<div class="rail__row">' + smallHTML + '</div>';
-  groups.innerHTML = GROUPS.map(function(g){
+  function groupHTML(g){
     var rows = g.ids.map(function(p){
       var id=p[0], short=p[1], d=D[id]; if(!d) return '';
       return '<li class="row" data-dish="'+id+'" role="button" tabindex="0">'+
@@ -34,5 +34,9 @@
         '<span class="row__desc">'+short+'</span></li>';
     }).join('');
     return '<section class="g"><h3 class="g__head"><span class="g__title">'+g.title+'</span><span class="g__lat">'+g.lat+'</span></h3><ul class="rows">'+rows+'</ul></section>';
-  }).join('') + '<div class="g__note"><span>الأسعار بالجنيه</span><span>مضاف عليها ١٢٪ خدمة</span><span>أقل أوردر ٣٠٠ جنيه · توصيل المعادي ودار السلام</span></div>';
+  }
+  var NOTE = '<div class="g__note"><b>قبل ما تطلب</b><span>الأسعار بالجنيه، ومضاف عليها ١٢٪ خدمة</span><span>أقل أوردر ٣٠٠ جنيه · توصيل المعادي، دار السلام، وحدائق المعادي</span><span>الطلب على واتساب من ١ الضهر لحد ٢ بالليل</span></div>';
+  groups.innerHTML =
+    '<div class="gcol">' + groupHTML(GROUPS[0]) + groupHTML(GROUPS[1]) + '</div>' +
+    '<div class="gcol">' + groupHTML(GROUPS[2]) + NOTE + '</div>';
 })();

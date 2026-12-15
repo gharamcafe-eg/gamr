@@ -25,18 +25,20 @@ i{font-style:normal}
 .nav{display:flex;gap:clamp(14px,2.4vw,30px);margin-inline-start:auto}
 .nav a{font-size:15px;color:var(--paper-dim);transition:color .2s}
 .nav a:hover{color:var(--paper)}
+.nav__menu{display:none;font-size:15px;color:var(--paper);margin-inline-start:auto;padding:8px 2px;border-bottom:1px solid rgba(199,154,70,.55)}
 .pill{margin-inline-start:clamp(10px,2vw,26px);display:inline-flex;align-items:center;justify-content:center;
   min-height:40px;padding:0 20px;border-radius:999px;background:var(--brass);color:#141009;font-size:15px;font-weight:600;
   transition:background .2s,transform .2s}
 .pill:hover{background:var(--brass-hi)}
 @media(max-width:760px){
+  .nav__menu{display:inline-flex}
   .hero{height:82svh}
   .statement{font-size:clamp(27px,7.4vw,42px)}
   .hero__img{object-position:50% 42%}
   .top{height:58px;gap:12px}
   .mark__word{font-size:24px}
   .nav{display:none}
-  .pill{margin-inline-start:auto;min-height:38px;padding:0 16px;font-size:14px}
+  .pill{margin-inline-start:14px;min-height:38px;padding:0 16px;font-size:14px}
 }
 
 /* ---------- hero: the fire, full bleed ---------- */
@@ -83,10 +85,10 @@ i{font-style:normal}
 .rail__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px);margin-top:clamp(8px,1.4vw,18px)}
 .rail__card{position:relative;display:block;border:0;padding:0;background:var(--ink2);cursor:pointer;overflow:hidden;
   text-align:start;color:inherit;font-family:inherit}
-.rail__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.rail__card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .rail__card:hover img{transform:scale(1.04)}
-.rail__cap{position:absolute;inset:auto 0 0 0;padding:16px 16px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
-  background:linear-gradient(to top,rgba(10,9,7,.9),transparent)}
+.rail__cap{position:absolute;inset:auto 0 0 0;padding:clamp(14px,2vw,22px);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  background:linear-gradient(to top,rgba(8,7,6,.96),rgba(8,7,6,.82) 42%,rgba(8,7,6,0) 100%)}
 .rail__name{font-family:var(--amiri);font-size:clamp(19px,2vw,26px);line-height:1.2}
 .rail__hero .rail__name{font-size:clamp(26px,3.2vw,44px)}
 .rail__hero .rail__price{font-size:clamp(17px,1.6vw,22px)}
@@ -95,14 +97,18 @@ i{font-style:normal}
 @media(max-width:760px){
   .rail__hero img{aspect-ratio:16/11}
   .rail__row{grid-template-columns:1fr;gap:10px}
-  .rail__card img{aspect-ratio:16/10}
+  .rail__card img{aspect-ratio:4/3}
 }
 
 /* ---------- printed menu ---------- */
-.groups{columns:2;column-gap:clamp(36px,4.6vw,84px);background:var(--paper);color:#14110C;
+.groups{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(36px,4.6vw,84px);background:var(--paper);color:#14110C;
   margin:0 var(--pad) clamp(40px,6vw,84px);padding:clamp(24px,3.4vw,52px) clamp(20px,3vw,46px);
   box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
-.g{break-inside:avoid;margin-bottom:clamp(22px,2.6vw,34px)}
+.gcol{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,30px)}
+.g__note{margin-top:auto;padding-top:clamp(14px,1.6vw,20px);border-top:1px solid rgba(20,17,12,.22);
+  display:flex;flex-direction:column;gap:5px;color:#5C5347;font-size:13px;line-height:1.65}
+.g__note b{font-weight:600;color:#14110C;font-size:13.5px;letter-spacing:0}
+.g{break-inside:avoid}
 .g__head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;padding-bottom:9px;border-bottom:1px solid rgba(20,17,12,.22)}
 .g__title{font-family:var(--amiri);font-size:clamp(21px,2.1vw,27px);color:#14110C}
 .g__lat{font-family:var(--plex);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A6A2E}
@@ -115,15 +121,15 @@ i{font-style:normal}
 .row__price{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:16px;color:#14110C;font-feature-settings:"tnum" 1}
 .row:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media(max-width:760px){
-  .groups{columns:1}
+  .groups{grid-template-columns:1fr;row-gap:22px}
   .row__name{font-size:19px}
 }
 
 /* ---------- full bleed band ---------- */
 .band{position:relative;height:clamp(320px,64vh,680px);overflow:hidden}
 .band img{width:100%;height:100%;object-fit:cover}
-.band figcaption{position:absolute;inset:auto 0 0 0;padding:clamp(20px,4vw,44px) var(--pad);
-  display:flex;flex-direction:column;gap:4px;background:linear-gradient(to top,rgba(10,9,7,.88),transparent)}
+.band figcaption{position:absolute;inset:auto 0 0 0;padding:clamp(20px,4vw,44px) var(--pad) clamp(18px,3vw,34px);
+  display:flex;flex-direction:column;gap:4px;background:linear-gradient(to top,rgba(8,7,6,.97),rgba(8,7,6,.86) 45%,rgba(8,7,6,0) 100%)}
 .band figcaption strong{font-family:var(--amiri);font-weight:400;font-size:clamp(24px,3vw,40px)}
 .band figcaption span{font-size:15px;color:var(--paper-dim)}
 
