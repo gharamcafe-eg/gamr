@@ -352,10 +352,10 @@
   function paint() {
     pos.x += (target.x - pos.x) * 0.12;
     pos.y += (target.y - pos.y) * 0.12;
-    px.style.setProperty('--fx', (pos.x * 1.7).toFixed(2));
-    px.style.setProperty('--fy', (pos.y * 1.7).toFixed(2));
-    px.style.setProperty('--bx', (pos.x * 0.5).toFixed(2));
-    px.style.setProperty('--by', (pos.y * 0.5).toFixed(2));
+    px.style.setProperty('--fx', (pos.x * 1.0).toFixed(2));
+    px.style.setProperty('--fy', (pos.y * 1.0).toFixed(2));
+    px.style.setProperty('--bx', (pos.x * 0.32).toFixed(2));
+    px.style.setProperty('--by', (pos.y * 0.32).toFixed(2));
     var moving = Math.abs(target.x - pos.x) > 0.05 || Math.abs(target.y - pos.y) > 0.05 || target.x !== 0 || target.y !== 0;
     if (moving) { raf = requestAnimationFrame(paint); }
     else { live = false; px.classList.remove('is-live'); raf = 0; }
