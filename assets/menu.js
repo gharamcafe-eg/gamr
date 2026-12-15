@@ -29,5 +29,5 @@
         '<span class="row__desc">'+short+'</span></li>';
     }).join('');
     return '<section class="g"><h3 class="g__head"><span class="g__title">'+g.title+'</span><span class="g__lat">'+g.lat+'</span></h3><ul class="rows">'+rows+'</ul></section>';
-  }).join('');
+  }).join('') + '<div class="g__note"><span>الأسعار بالجنيه</span><span>مضاف عليها ١٢٪ خدمة</span><span>أقل أوردر ٣٠٠ جنيه · توصيل المعادي ودار السلام</span></div>';
 })();
