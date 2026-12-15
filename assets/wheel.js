@@ -1,5 +1,5 @@
-/* جمر — the wheel. Same geometry, same drag, same four dishes.
-   Only the cut-out treatment differs between the two preview pages. */
+/* جمر — the wheel. One charcoal disc, four dishes on the arc.
+   The plate is the subject: it is sized first, then the band, then the arc. */
 (function () {
   var band = document.getElementById('wheel');
   var stage = document.getElementById('wheelStage');
@@ -9,59 +9,73 @@
   var capPrice = document.getElementById('capPrice');
   if (!band || !stage) return;
 
-  var BASE = (band.getAttribute('data-imgbase') || 'img/d/');
+  var IMGBASE = band.getAttribute('data-imgbase') || 'img/d/';
+  var AR = parseFloat(band.getAttribute('data-ar') || '1');   // plate height / width
   var DISHES = [
-    { key: 'mixed',   name: 'مشويات مشكل', price: '٦٥٠', img: BASE + 'mixed-2.jpg' },
-    { key: 'kebab',   name: 'كباب لحم',    price: '٣٢٠', img: BASE + 'kebab-2.jpg' },
-    { key: 'kofta',   name: 'كفتة مشوية',  price: '٢٤٠', img: BASE + 'kofta-2.jpg' },
-    { key: 'chicken', name: 'فراخ مشوية',  price: '٢٦٠', img: BASE + 'chicken-2.jpg' }
+    { key: 'mixed',   name: 'مشويات مشكل', price: '٦٥٠', img: IMGBASE + 'mixed-2.jpg' },
+    { key: 'kebab',   name: 'كباب لحم',    price: '٣٢٠', img: IMGBASE + 'kebab-2.jpg' },
+    { key: 'kofta',   name: 'كفتة مشوية',  price: '٢٤٠', img: IMGBASE + 'kofta-2.jpg' },
+    { key: 'chicken', name: 'فراخ مشوية',  price: '٢٦٠', img: IMGBASE + 'chicken-2.jpg' }
   ];
 
-  var COPIES = 4;
-  var n = DISHES.length * COPIES;
-  var step = 360 / n;            // degrees between neighbouring plates
-  var rot = 0;                   // wheel rotation in degrees
-  var active = -1;
-  var R = 800, apexY = 220, base = 340, W = 0, H = 0, degPerPx = 0.07;
+  var items = [], copies = 0, step = 45, rot = 0, active = -1;
+  var R = 800, apexY = 220, base = 340, W = 0, H = 0, plateH = 0, degPerPx = 0.07;
 
-  // ---- build the plates ----
-  var items = [];
-  for (var c = 0; c < COPIES; c++) {
-    for (var d = 0; d < DISHES.length; d++) {
-      var dish = DISHES[d];
-      var el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'wheel__item';
-      el.setAttribute('data-dish', dish.key);
-      el.setAttribute('aria-label', dish.name + '، ' + dish.price + ' جنيه');
-      el.innerHTML = '<span class="wheel__media"><img src="' + dish.img + '" alt="' + dish.name + ' على الفحم" width="640" height="400" loading="' + (c === 0 ? 'eager' : 'lazy') + '" decoding="async"></span>';
-      stage.appendChild(el);
-      items.push(el);
+  function build(c) {
+    copies = c;
+    var n = DISHES.length * c;
+    step = 360 / n;
+    stage.innerHTML = '';
+    items = [];
+    for (var k = 0; k < c; k++) {
+      for (var d = 0; d < DISHES.length; d++) {
+        var dish = DISHES[d];
+        var el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'wheel__item';
+        el.setAttribute('data-dish', dish.key);
+        el.setAttribute('aria-label', dish.name + '، ' + dish.price + ' جنيه');
+        el.innerHTML = '<span class="wheel__media"><img src="' + dish.img + '" alt="' + dish.name + ' على الفحم" width="640" height="400" loading="' + (k === 0 ? 'eager' : 'lazy') + '" decoding="async"></span>';
+        stage.appendChild(el);
+        items.push(el);
+      }
     }
+    rot = Math.round(rot / step) * step;
+    active = -1;
   }
 
-  function norm(deg) {
-    deg = ((deg + 180) % 360 + 360) % 360 - 180;
-    return deg;
-  }
+  function norm(deg) { return ((deg + 180) % 360 + 360) % 360 - 180; }
 
   function layout() {
     W = stage.clientWidth;
-    H = stage.clientHeight;
+    var vh = window.innerHeight;
     var narrow = W < 640;
-    R = narrow ? Math.max(W * 0.92, 280) : Math.min(W * 0.52, 780);
-    apexY = H * (narrow ? 0.30 : 0.28);
-    base = narrow ? Math.min(W * 0.78, 322) : Math.min(W * 0.285, 404);
+
+    var wantCopies = narrow ? 2 : 3;
+    if (wantCopies !== copies) build(wantCopies);
+
+    /* the band first: as tall as the plate needs, never taller than the viewport allows */
+    H = narrow ? Math.max(400, Math.min(520, vh * 0.52))
+               : Math.max(520, Math.min(700, vh * 0.66));
+    band.style.height = Math.round(H) + 'px';
+
+    /* then the plate: the subject of the band */
+    base = narrow ? Math.min(W * 0.82, 330, (H - 170) / AR)
+                  : Math.min(W * 0.45, 660, (H - 220) / AR);
+    plateH = base * AR;
+    apexY = plateH * 0.5 + (narrow ? 18 : 26);
+
+    /* a wide circle with a hard step: neighbours hang off both edges and drop away */
+    R = narrow ? Math.max(W * 0.52, 170) : Math.max(W * 0.84, 700);
     degPerPx = step / Math.max(R * Math.sin(step * Math.PI / 180), 1);
 
-    var ar = parseFloat(band.getAttribute('data-ar') || '1');
-    var discR = narrow ? Math.max(W * 0.62, 300) : Math.max(Math.min(W * 0.34, 520), 420);
-    var discTop = apexY + base * ar * 0.5 + 12;
+    var discR = narrow ? Math.max(W * 0.70, 320) : Math.max(W * 0.44, 560);
+    var discTop = apexY + plateH * 0.5 + 10;
     disc.style.width = (discR * 2) + 'px';
     disc.style.height = (discR * 2) + 'px';
     disc.style.left = '50%';
     disc.style.top = discTop + 'px';
-    if (cap) cap.style.top = Math.round(discTop + (narrow ? 18 : Math.max(30, H * 0.045))) + 'px';
+    if (cap) cap.style.top = Math.round(discTop + (narrow ? 20 : 30)) + 'px';
 
     for (var i = 0; i < items.length; i++) items[i].style.width = base + 'px';
     paint();
@@ -77,7 +91,7 @@
       var deg = norm(raw);
       var dist = Math.abs(deg);
 
-      var s = 1 - 0.44 * Math.min(dist / step, 1) - 0.16 * Math.min(Math.max(dist - step, 0) / (step * 2), 1);
+      var s = 1 - 0.38 * Math.min(dist / step, 1) - 0.18 * Math.min(Math.max(dist - step, 0) / (step * 2), 1);
       var op = dist < step * 1.45 ? 1 : Math.max(0, 1 - (dist - step * 1.45) / (step * 0.55));
 
       var el = items[i];
@@ -116,7 +130,6 @@
     }
   }
 
-  // ---- settle ----
   var settleRaf = null;
   function settleTo(target, ms) {
     cancelAnimationFrame(settleRaf);
@@ -130,12 +143,8 @@
     }
     settleRaf = requestAnimationFrame(tick);
   }
+  function nearestTarget(projected) { return Math.round(projected / step) * step; }
 
-  function nearestTarget(projected) {
-    return Math.round(projected / step) * step;
-  }
-
-  // ---- drag ----
   var dragging = false, lastX = 0, lastT = 0, vel = 0, moved = 0;
 
   band.addEventListener('pointerdown', function (e) {
@@ -162,13 +171,13 @@
     if (!dragging) return;
     dragging = false;
     band.classList.remove('is-dragging');
-    var projected = rot + vel * 7;
-    settleTo(nearestTarget(projected), 520);
+    settleTo(nearestTarget(rot + vel * 7), 520);
   }
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
 
-  // tap a plate: bring it to the front (or open it if it is already front)
+  /* a tap on the front plate opens it (the page's own [data-dish] handler);
+     a tap on a side plate turns the wheel */
   stage.addEventListener('click', function (e) {
     var el = e.target.closest('.wheel__item');
     if (!el) return;
@@ -181,7 +190,6 @@
     settleTo(rot + norm(-i * step - rot), 420);
   });
 
-  // keyboard
   band.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { settleTo(nearestTarget(rot - step), 380); e.preventDefault(); }
     if (e.key === 'ArrowRight') { settleTo(nearestTarget(rot + step), 380); e.preventDefault(); }
@@ -192,7 +200,6 @@
     cta.classList.add('is-pulse');
     setTimeout(function () { cta.classList.remove('is-pulse'); }, 400);
   });
-  band.addEventListener('pointerdown', function (e) { if (e.target.closest('.wheel__cta')) dragging = false; }, true);
 
   var ro = ('ResizeObserver' in window) ? new ResizeObserver(function () { layout(); }) : null;
   if (ro) ro.observe(stage);
@@ -200,7 +207,6 @@
   window.addEventListener('load', layout);
   layout();
 
-  // keep the float still for anyone who asked for less motion
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     band.classList.add('no-float');
   }
