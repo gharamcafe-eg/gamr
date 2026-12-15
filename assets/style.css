@@ -81,12 +81,16 @@ ul{padding:0; margin:0; list-style:none}
   margin:14px 0 24px;
 }
 
-.shead__idx{
-  display:block;
-  font-size:11px;
-  letter-spacing:.12em;
-  color:var(--gold);
-  font-weight:500;
+/* one numeral face everywhere: Amiri's digits sit far apart at display size */
+.num,
+.dish__price,
+.stage__price,
+.hero__hours,
+.visit__hours{
+  font-family:'IBM Plex Sans Arabic', var(--sans);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:'tnum' 1;
+  letter-spacing:0;
 }
 
 .tlink{
@@ -212,7 +216,7 @@ ul{padding:0; margin:0; list-style:none}
   display:flex; flex-direction:column;
   min-height:100svh;
 }
-.hero__text{padding-top:clamp(88px, 12vh, 148px); padding-bottom:clamp(24px, 3.4vw, 44px)}
+.hero__text{padding-top:clamp(58px, 7.5vh, 92px); padding-bottom:clamp(24px, 3.4vw, 44px)}
 
 .eyebrow{
   font-size:11px;
@@ -700,19 +704,28 @@ ul{padding:0; margin:0; list-style:none}
 }
 .order__head{
   display:grid;
-  grid-template-columns:auto 1fr auto;
+  grid-template-columns:minmax(0,1fr) auto;
   align-items:baseline;
-  gap:14px clamp(20px,3vw,40px);
-  margin-bottom:clamp(20px, 3vw, 36px);
+  gap:10px clamp(20px,3vw,40px);
+  margin-bottom:clamp(10px, 1.6vw, 20px);
 }
 .order__note{
   justify-self:end; max-width:32ch;
   font-size:13px; line-height:1.75; color:var(--dim);
 }
+.order__grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(6px, 1.4vw, 16px);
+}
+.order__col{
+  display:flex; flex-direction:column; align-items:center;
+  gap:clamp(14px, 2.4vw, 26px);
+}
 
 .stage{
   position:relative;
-  height:clamp(340px, 60svh, 620px);
+  height:clamp(320px, 52svh, 520px);
   display:grid; place-items:center;
   background:radial-gradient(58% 62% at 50% 52%, rgba(201,164,106,.07) 0%, rgba(10,9,7,0) 70%);
   touch-action:pan-y;
@@ -736,7 +749,6 @@ ul{padding:0; margin:0; list-style:none}
 .stage__label{
   position:relative;
   display:flex; flex-direction:column; align-items:center; gap:2px;
-  margin-top:-6px;
   text-align:center;
   pointer-events:none;
 }
@@ -754,8 +766,7 @@ ul{padding:0; margin:0; list-style:none}
 }
 
 .order__act{
-  display:grid; place-items:center; gap:14px;
-  padding-top:clamp(8px, 2vw, 20px);
+  display:grid; place-items:center; gap:12px;
   text-align:center;
 }
 
@@ -766,4 +777,20 @@ ul{padding:0; margin:0; list-style:none}
   .stage{height:clamp(300px, 54svh, 440px)}
   .stage__ticks{width:min(94%, 400px)}
   .order .btn{width:100%}
+}
+
+/* order section, desktop: the plate on one side, name, price and the one action beside it */
+@media (min-width:900px){
+  .order__grid{
+    grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);
+    gap:clamp(30px, 5vw, 76px);
+    align-items:center;
+  }
+  .order__head{display:block; margin-bottom:clamp(16px,2.4vw,28px)}
+  .order__head .order__note{justify-self:start; margin-top:10px; max-width:44ch}
+  .order__col{align-items:flex-start; text-align:start; padding-top:0}
+  .stage__label{align-items:flex-start; text-align:start}
+  .order__act{place-items:start; text-align:start; width:100%}
+  .order__act .micro{max-width:26ch}
+  .stage{height:clamp(380px, 56svh, 560px)}
 }

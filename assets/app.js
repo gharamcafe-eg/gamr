@@ -203,3 +203,57 @@
     document.hidden ? stop() : start();
   });
 })();
+
+/* ---------- one numeral face ----------
+   Amiri's Arabic-Indic digits drift apart at display size, so every run of
+   digits in running text is moved onto the sans face, tabular, no tracking. */
+(function () {
+  'use strict';
+  var DIGITS = /[٠-٩]+(?:[.,٫٬][٠-٩]+)?٪?/g;
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1 };
+
+  function wrap(root) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/[٠-٩]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        if (!p || SKIP[p.nodeName] || (p.classList && p.classList.contains('num'))) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      DIGITS.lastIndex = 0;
+      while ((m = DIGITS.exec(text))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var span = document.createElement('span');
+        span.className = 'num';
+        span.textContent = m[0];
+        frag.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      if (!last) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  window.numWrap = wrap;
+  wrap(document.body);
+})();
+
+/* ---------- wording that matches the pointer ---------- */
+(function () {
+  var note = document.getElementById('orderNote');
+  if (!note) return;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)');
+  function paint() {
+    note.textContent = fine.matches
+      ? 'لفّ الطبق بالماوس، ودوس عليه تشوف اللي بعده.'
+      : 'اسحب بإيدك تلف الطبق، ودوس عليه تشوف اللي بعده.';
+  }
+  paint();
+  if (fine.addEventListener) fine.addEventListener('change', paint);
+})();

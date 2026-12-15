@@ -83,46 +83,103 @@
     renderer.setPixelRatio(dpr);
     var scene = new THREE.Scene();
     var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    cam.position.set(0, 0, 6.4);
+    cam.position.set(0, 0.55, 5.2);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    var key = new THREE.PointLight(0xffe3c0, 26, 24); key.position.set(2.6, 3.2, 4.2); scene.add(key);
-    var emberLight = new THREE.PointLight(0xff6a1a, 16, 16); emberLight.position.set(-2.4, -2.6, 2.2); scene.add(emberLight);
+    scene.add(new THREE.AmbientLight(0xfff2e2, 1.15));
+    var fill = new THREE.DirectionalLight(0xfff0dc, 1.5); fill.position.set(0.6, 2.4, 5.0); scene.add(fill);
+    var key = new THREE.PointLight(0xffe3c0, 55, 26); key.position.set(2.4, 3.6, 4.0); scene.add(key);
+    var emberLight = new THREE.PointLight(0xff6a1a, 34, 18); emberLight.position.set(-2.4, -1.5, 2.2); scene.add(emberLight);
+    var rimLight = new THREE.PointLight(0xC9A46A, 26, 14); rimLight.position.set(-3.2, 1.8, 1.0); scene.add(rimLight);
 
     var group = new THREE.Group();
+    group.rotation.x = 0.34;          /* the plate tilts toward you, so you see its rim and depth */
     scene.add(group);
+    var spinG = new THREE.Group();    /* the plate's own axis: the food turns, the ring stays */
+    group.add(spinG);
 
     /* the brass ring */
     var ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.62, 0.038, 20, 128),
+      new THREE.TorusGeometry(1.56, 0.036, 20, 128),
       new THREE.MeshStandardMaterial({ color: 0xC9A46A, metalness: 0.95, roughness: 0.28, emissive: 0x2a1605 })
     );
     group.add(ring);
 
     var ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(1.78, 0.006, 8, 128),
+      new THREE.TorusGeometry(1.72, 0.006, 8, 128),
       new THREE.MeshBasicMaterial({ color: 0xC9A46A, transparent: true, opacity: 0.35 })
     );
     group.add(ring2);
 
-    /* the dish inside it */
-    var loader = new THREE.TextureLoader();
-    var disc = new THREE.Mesh(
-      new THREE.CircleGeometry(1.5, 72),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    /* the plate: body, rim, and the food raised on it */
+    var plate = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.46, 1.30, 0.10, 80),
+      new THREE.MeshStandardMaterial({ color: 0x17130f, roughness: 0.55, metalness: 0.18 })
     );
-    group.add(disc);
+    plate.position.y = -0.02;
+    group.add(plate);
+
+    var plateRim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.46, 0.032, 10, 100),
+      new THREE.MeshStandardMaterial({ color: 0xC9A46A, metalness: 0.9, roughness: 0.34, emissive: 0x1a0e04 })
+    );
+    plateRim.rotation.x = Math.PI / 2;
+    plateRim.position.y = 0.03;
+    group.add(plateRim);
+
+    /* contact shadow on the table under the plate */
+    var shadow = (function () {
+      var c = document.createElement('canvas'); c.width = c.height = 128;
+      var g = c.getContext('2d');
+      var rg = g.createRadialGradient(64, 64, 6, 64, 64, 62);
+      rg.addColorStop(0, 'rgba(0,0,0,.72)');
+      rg.addColorStop(0.55, 'rgba(0,0,0,.34)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+      var t = new THREE.CanvasTexture(c);
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 3.9),
+        new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(0.06, -0.10, 0.22);
+      group.add(m);
+      return m;
+    })();
+
+    /* the food: the photo kept flat, the surface gently domed so light moves across it */
+    var foodGeo = new THREE.CircleGeometry(1.30, 96);
+    (function dome() {
+      var pos = foodGeo.attributes.position;
+      for (var v = 0; v < pos.count; v++) {
+        var x = pos.getX(v), y = pos.getY(v);
+        var r = Math.min(1, Math.sqrt(x * x + y * y) / 1.30);
+        pos.setZ(v, 0.20 * (1 - r * r));
+      }
+      pos.needsUpdate = true;
+      foodGeo.computeVertexNormals();
+    })();
+    var food = new THREE.Mesh(foodGeo, new THREE.MeshStandardMaterial({
+      color: 0xffffff, roughness: 0.62, metalness: 0.04,
+      emissive: 0xffffff, emissiveIntensity: 0.5, side: THREE.DoubleSide
+    }));
+    food.rotation.x = -Math.PI / 2;
+    food.position.y = 0.035;
+    spinG.add(food);
+
+    var loader = new THREE.TextureLoader();
 
     var texCache = {}, preloaded = false;
     function setTexture(n) {
       if (texCache[n]) {
-        disc.material.map = texCache[n]; disc.material.needsUpdate = true; return;
+        food.material.map = texCache[n]; food.material.emissiveMap = texCache[n];
+        food.material.needsUpdate = true; return;
       }
       loader.load(DISHES[n].tex, function (t) {
         t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
         texCache[n] = t;
-        if (n === i) { disc.material.map = t; disc.material.needsUpdate = true; }
+        if (n === i) {
+          food.material.map = t; food.material.emissiveMap = t;
+          food.material.needsUpdate = true;
+        }
         /* once the first dish is in, fetch the rest quietly so a tap never shows an empty plate */
         if (!preloaded) {
           preloaded = true;
@@ -140,30 +197,31 @@
     setTexture(0);
 
     /* embers */
-    var N = window.innerWidth < 700 ? 90 : 150;
+    var N = window.innerWidth < 700 ? 30 : 52;
     var pos = new Float32Array(N * 3);
     var vel = new Float32Array(N);
     for (var p = 0; p < N; p++) {
-      pos[p * 3] = (Math.random() - 0.5) * 7;
-      pos[p * 3 + 1] = (Math.random() - 0.5) * 6;
-      pos[p * 3 + 2] = (Math.random() - 0.5) * 2.5;
-      vel[p] = 0.004 + Math.random() * 0.012;
+      pos[p * 3] = (Math.random() - 0.5) * 6.4;
+      pos[p * 3 + 1] = -2.9 + Math.random() * 3.2;   /* kept low, near the fire */
+      pos[p * 3 + 2] = (Math.random() - 0.5) * 2.2;
+      vel[p] = 0.0016 + Math.random() * 0.0042;
     }
     var pgeo = new THREE.BufferGeometry();
     pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     var sprite = (function () {
-      var c = document.createElement('canvas'); c.width = c.height = 64;
+      var c = document.createElement('canvas'); c.width = c.height = 96;
       var g = c.getContext('2d');
-      var rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      rg.addColorStop(0, 'rgba(255,190,120,1)');
-      rg.addColorStop(0.4, 'rgba(255,140,60,.45)');
-      rg.addColorStop(1, 'rgba(255,120,40,0)');
-      g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+      var rg = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+      rg.addColorStop(0, 'rgba(255,214,160,.95)');
+      rg.addColorStop(0.18, 'rgba(255,176,104,.55)');
+      rg.addColorStop(0.55, 'rgba(226,87,31,.16)');
+      rg.addColorStop(1, 'rgba(226,87,31,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, 96, 96);
       var tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
     })();
     var pts = new THREE.Points(pgeo, new THREE.PointsMaterial({
-      size: 0.14, map: sprite, transparent: true, depthWrite: false,
-      blending: THREE.AdditiveBlending, opacity: 0.85
+      size: 0.34, map: sprite, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, opacity: 0.5
     }));
     scene.add(pts);
 
@@ -222,7 +280,7 @@
           if (slow > 34) {
             tuned = true;
             renderer.setPixelRatio(1);
-            pts.material.size = 0.1;
+            pts.material.size = 0.26;
             N = Math.round(N * 0.55);
           }
         }
@@ -230,23 +288,26 @@
 
       if (!drag) { targetSpin += velX * dt * 0.06; velX *= 0.94; targetSpin += 0.0007 * dt; }
       spin += (targetSpin - spin) * 0.09;
-      group.rotation.y = spin;
-      /* the plate sways with the spin rather than turning its back to you */
-      disc.rotation.y = -spin + Math.sin(spin * 0.5) * 0.5;
-      group.rotation.x = Math.sin(spin * 0.6) * 0.06;
+      spinG.rotation.y = spin;
+      group.rotation.x = 0.34 + Math.sin(now * 0.0004) * 0.02;
+      group.rotation.z = Math.sin(now * 0.0003) * 0.012;
       ring2.rotation.z = spin * 0.5;
+      /* the ember light walks slowly round the plate, so the shading moves with it */
+      emberLight.position.x = Math.cos(now * 0.00028) * 2.6;
+      emberLight.position.y = -1.5 + Math.sin(now * 0.00022) * 1.1;
+      emberLight.position.z = 2.2 + Math.sin(now * 0.00028) * 1.1;
 
       punch *= 0.92;
       var s = 1 + punch * 0.05;
-      disc.scale.set(s, s, s);
+      spinG.scale.set(s, s, s);
 
       var arr = pgeo.attributes.position.array;
       for (var k = 0; k < N; k++) {
         arr[k * 3 + 1] += vel[k] * dt * 0.06;
-        arr[k * 3] += Math.sin((now * 0.0004) + k) * 0.0016;
-        if (arr[k * 3 + 1] > 3.4) {
-          arr[k * 3 + 1] = -3.4;
-          arr[k * 3] = (Math.random() - 0.5) * 7;
+        arr[k * 3] += Math.sin((now * 0.00022) + k) * 0.0012;
+        if (arr[k * 3 + 1] > 0.5) {
+          arr[k * 3 + 1] = -2.9;
+          arr[k * 3] = (Math.random() - 0.5) * 6.4;
         }
       }
       pgeo.attributes.position.needsUpdate = true;
