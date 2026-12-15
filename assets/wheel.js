@@ -112,6 +112,7 @@
 
   function paint() {
     var apexItem = 0, apexD = 1e9;
+    var state = { W: W, H: H, plateW: base, step: step, items: [] };
     for (var i = 0; i < items.length; i++) {
       var raw = i * step + rot;
       var a = raw * Math.PI / 180;
@@ -132,7 +133,10 @@
       el.style.pointerEvents = op < 0.15 ? 'none' : 'auto';
 
       if (dist < apexD) { apexD = dist; apexItem = i; }
+      state.items.push({ key: items[i].getAttribute('data-dish'), x: x, y: y, deg: deg, s: s, op: op });
     }
+    state.apex = apexItem;
+    band.__state = state;
     band.setAttribute('data-rot', rot.toFixed(2));
     setActive(apexItem);
   }
