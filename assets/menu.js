@@ -17,7 +17,7 @@
   var FEATURE = ['mixed','kebab','kofta','chicken'];
   var big = D[FEATURE[0]];
   var bigHTML = big ? '<button class="rail__hero" data-dish="'+FEATURE[0]+'" aria-label="'+big.name+'">'+
-      '<img src="img/wide-grill.jpg" alt="'+big.alt+'" width="1800" height="771" loading="eager" decoding="async">'+
+      '<img src="img/wide-grill2.jpg" alt="'+big.alt+'" width="1600" height="685" loading="eager" decoding="async">'+
       '<span class="rail__cap"><span class="rail__name">'+big.name+'</span><span class="rail__price">'+big.price+'</span></span></button>' : '';
   var smallHTML = FEATURE.slice(1).map(function(id){
     var d = D[id]; if (!d) return '';
