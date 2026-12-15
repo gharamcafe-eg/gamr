@@ -45,6 +45,13 @@ function tex(k) {
     c.width = c.height = 256;
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0, 256, 256);
+    /* chicken is the pale one: lift its crop toward golden before the char goes on */
+    if (k === 'chicken') {
+      x.globalCompositeOperation = 'screen';
+      x.fillStyle = 'rgba(255,206,140,0.30)';
+      x.fillRect(0, 0, 256, 256);
+      x.globalCompositeOperation = 'source-over';
+    }
     /* char bands: soft dark stripes, so every face carries grill marking */
     const r = rnd(k.length * 71 + 3);
     x.save();
@@ -98,12 +105,17 @@ function grilled(kind, seed) {
 
   let g;
   if (kind === 'kofta') {
-    g = new THREE.CapsuleGeometry(0.4, 1.4, 5, 14);
+    g = new THREE.CylinderGeometry(0.26, 0.26, 1.9, 20, 14, false);
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      const ridge = 1 + 0.12 * Math.sin(y * 9.5 + seed);
-      p.setXYZ(i, x * ridge, y, z * ridge);
+      const rad = Math.hypot(x, z) || 1e-6;
+      const t = Math.min(1, Math.abs(y) / 0.95);
+      const taper = Math.sqrt(Math.max(0.05, 1 - Math.pow(t, 3.2)));
+      const ridge = 1 + 0.15 * Math.sin(y * 21 + seed) + 0.05 * Math.sin(y * 43 - seed);
+      const n = n3(x * 6, y * 6, z * 6, seed + 11) * 0.05;
+      const k = (rad + n) / rad * ridge * taper;
+      p.setXYZ(i, x * k, y, z * k);
     }
     g.computeVertexNormals();
   } else {
@@ -152,14 +164,14 @@ function materials() {
     emissive: 0x240f05, emissiveIntensity: 0.55
   });
   const M = {
-    plate: S({ color: 0x241c16, roughness: 0.5, metalness: 0.22, bumpMap: plateTex(), bumpScale: 0.015 }),
+    plate: S({ color: 0xcfc3ad, roughness: 0.66, metalness: 0.03, bumpMap: plateTex(), bumpScale: 0.02 }),
     plateIn: S({ color: 0x1b1511, roughness: 0.55, metalness: 0.22 }),
-    brass: S({ color: 0xc09a55, roughness: 0.28, metalness: 0.95 }),
-    glow: new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.34 }),
-    ao: new THREE.MeshBasicMaterial({ map: aoTexture(), transparent: true, opacity: 0.38, depthWrite: false }),
+    brass: S({ color: 0x8d6a34, roughness: 0.34, metalness: 0.92 }),
+    glow: new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.14 }),
+    ao: new THREE.MeshBasicMaterial({ map: aoTexture(), transparent: true, opacity: 0.42, depthWrite: false }),
     meat: grill('mixed', 0xffe8cf),
     mixed: grill('mixed', 0xffe4c8),
-    chicken: grill('chicken', 0xfff4e4),
+    chicken: (function () { const m = grill('chicken', 0xfffaf0); m.emissive = new THREE.Color(0x4a2c12); m.emissiveIntensity = 1.0; return m; })(),
     kofta: grill('mixed', 0xf0c39c),
     lamb: grill('mixed', 0xffdcc0),
     stick: S({ color: 0x9a9084, roughness: 0.4, metalness: 0.6 }),
@@ -169,7 +181,7 @@ function materials() {
     sauceHi: S({ color: 0x8e2a16, roughness: 0.08, metalness: 0.1 }),
     saucePool: S({ color: 0x521208, roughness: 0.1, metalness: 0.06 }),
     cream: S({ color: 0xc3b294, roughness: 0.55, metalness: 0.0 }),
-    cup: S({ color: 0x2b2420, roughness: 0.38, metalness: 0.18 }),
+    cup: S({ color: 0xc8bca6, roughness: 0.6, metalness: 0.03 }),
     rice: S({ color: 0xd9c8a4, roughness: 0.7 }),
     herb: S({ color: 0x3d5527, roughness: 0.85 }),
     tomato: S({ color: 0x8f2614, roughness: 0.34 }),
@@ -314,11 +326,11 @@ function skewer(M, o) {
   for (let i = 0; i < n; i++) {
     const t = n === 1 ? 0.5 : i / (n - 1);
     const x = -len / 2 + 0.26 + t * (len - 0.52);
-    const s = (o.scale || 0.215) + r() * 0.075;
+    const s = (o.scale || 0.185) + r() * 0.125;
     const kind = o.kind === 'mix' ? ['meat', 'kofta', 'chicken'][i % 3] : o.kind;
     const m = chunk(M, kind, Math.floor(r() * 900) + 11, s * 1.14, s * 0.86, s * 1.06,
       [r() * 0.9, r() * 3.1, r() * 0.9]);
-    m.position.set(x, 0.095 + (r() - 0.5) * 0.015, (r() - 0.5) * 0.05);
+    m.position.set(x + (r() - 0.5) * 0.03, 0.09 + (r() - 0.5) * 0.03, (r() - 0.5) * 0.08);
     g.add(m);
     const sh = new THREE.Mesh(SHADOW_QUAD, M.shadow);
     sh.rotation.x = -Math.PI / 2;
@@ -374,9 +386,9 @@ function heap(M, kind, count, seed, spread, lift) {
 
 /* long ridged kofta finger lying on a stick */
 function finger(M, seed, x, z, rot, s) {
-  const m = chunk(M, 'kofta', seed, (s || 0.2) * 0.62, (s || 0.2) * 1.55, (s || 0.2) * 0.62,
-    [Math.PI / 2, rot || 0, Math.PI / 2]);
-  m.position.set(x, 0.085, z);
+  const m = chunk(M, 'kofta', seed, (s || 0.2) * 0.9, (s || 0.2) * 0.9, (s || 0.2) * 0.9, [0, 0, 0]);
+  m.rotation.set(0, rot || 0, Math.PI / 2);
+  m.position.set(x, 0.075, z);
   return m;
 }
 
@@ -448,26 +460,26 @@ function saucePool(M, x, z, s, rot) {
 function tomatoHalf(M, x, z, rot, s) {
   const g = new THREE.Group();
   const skin = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), M.tomato);
-  skin.scale.set(0.115, 0.075, 0.115);
-  skin.position.y = 0.062;
+  skin.scale.set(0.19, 0.055, 0.19);
+  skin.position.y = 0.055;
   g.add(skin);
-  const face = new THREE.Mesh(new THREE.CircleGeometry(0.112, 24), M.tomatoFace);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.188, 24), M.tomatoFace);
   face.rotation.x = -Math.PI / 2;
-  face.position.y = 0.098;
+  face.position.y = 0.056;
   g.add(face);
-  g.position.set(x, 0.02, z);
-  g.rotation.y = rot || 0;
+  g.position.set(x, 0.03, z);
+  g.rotation.set(-0.42, rot || 0, 0);
   g.scale.setScalar(s || 1);
   return g;
 }
 
 function onionWedge(M, x, z, rot, s) {
   const g = new THREE.Group();
-  const shell = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.036, 7, 14, Math.PI * 0.8), M.onion);
+  const shell = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.052, 7, 16, Math.PI * 0.8), M.onion);
   shell.rotation.x = Math.PI / 2;
   shell.rotation.z = 0.4;
   g.add(shell);
-  const inner = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.026, 6, 12, Math.PI * 0.75), M.onionIn);
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.038, 6, 14, Math.PI * 0.75), M.onionIn);
   inner.rotation.x = Math.PI / 2;
   inner.rotation.z = 0.5;
   inner.position.y = 0.02;
