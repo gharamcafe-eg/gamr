@@ -7,6 +7,8 @@
   var cap = document.getElementById('wheelCap');
   var capName = document.getElementById('capName');
   var capPrice = document.getElementById('capPrice');
+  var hint = document.querySelector('.wheel__hint');
+  var navEl = document.querySelector('.top');
   if (!band || !stage) return;
 
   var IMGBASE = band.getAttribute('data-imgbase') || 'img/d/';
@@ -20,6 +22,7 @@
 
   var items = [], copies = 0, step = 45, rot = 0, active = -1;
   var R = 800, apexY = 220, base = 340, W = 0, H = 0, plateH = 0, degPerPx = 0.07;
+  var capH = 130, hintH = 18;
 
   function build(c) {
     copies = c;
@@ -54,16 +57,22 @@
     var wantCopies = narrow ? 2 : 3;
     if (wantCopies !== copies) build(wantCopies);
 
-    /* the band first: as tall as the plate needs, never taller than the viewport allows */
-    H = narrow ? Math.max(400, Math.min(520, vh * 0.52))
-               : Math.max(520, Math.min(700, vh * 0.66));
-    band.style.height = Math.round(H) + 'px';
+    /* the plate is the subject, so it is sized first and the band is made to fit it.
+       desktop: the plate clears the fixed header. mobile: the band ends on the hint. */
+    var navH = navEl ? navEl.offsetHeight : 64;
+    var topPad = narrow ? 18 : navH + 24;
+    var capGap = narrow ? 14 : 30;
+    var tail = narrow ? 22 : 30;
 
-    /* then the plate: the subject of the band */
-    base = narrow ? Math.min(W * 0.82, 330, (H - 170) / AR)
-                  : Math.min(W * 0.45, 660, (H - 220) / AR);
+    base = narrow ? Math.min(W * 0.82, 330) : Math.min(W * 0.45, 660);
     plateH = base * AR;
-    apexY = plateH * 0.5 + (narrow ? 18 : 26);
+
+    /* never let the plate push the stack past the screen it has to sit in */
+    var room = (narrow ? Math.min(vh * 0.78, 600) : Math.min(vh * 0.94, 880))
+             - (topPad + 10 + capGap + capH + (narrow ? 34 + hintH : 0) + tail);
+    if (room > 140 && plateH > room) { plateH = room; base = plateH / AR; }
+
+    apexY = plateH * 0.5 + topPad;
 
     /* a wide circle with a hard step: neighbours hang off both edges and drop away */
     R = narrow ? Math.max(W * 0.52, 170) : Math.max(W * 0.84, 700);
@@ -75,9 +84,29 @@
     disc.style.height = (discR * 2) + 'px';
     disc.style.left = '50%';
     disc.style.top = discTop + 'px';
-    if (cap) cap.style.top = Math.round(discTop + (narrow ? 20 : 30)) + 'px';
 
     for (var i = 0; i < items.length; i++) items[i].style.width = base + 'px';
+
+    var capTop = discTop + capGap;
+    if (cap) {
+      cap.style.top = Math.round(capTop) + 'px';
+      capH = cap.offsetHeight || capH;
+    }
+
+    /* the band ends on content, not on void */
+    if (narrow) {
+      var hTop = capTop + capH + 34;
+      if (hint) {
+        hintH = hint.offsetHeight || hintH;
+        hint.style.bottom = 'auto';
+        hint.style.top = Math.round(hTop) + 'px';
+      }
+      H = Math.round(hTop + hintH + tail);
+    } else {
+      H = Math.round(capTop + capH + tail);
+    }
+    band.style.height = H + 'px';
+
     paint();
   }
 

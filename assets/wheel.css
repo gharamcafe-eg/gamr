@@ -70,7 +70,7 @@
 
 @media (max-width:640px){
   .wheel{height:clamp(400px,52vh,500px)}
-  .wheel__cap{bottom:clamp(40px,6vh,60px)}
+  .wheel__cap{bottom:auto}
   .wheel__cta{padding:10px 18px;font-size:13px}
   .wheel__hint{font-size:10px}
 }
