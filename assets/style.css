@@ -91,18 +91,20 @@ i{font-style:normal}
 }
 
 /* ---------- printed menu ---------- */
-.groups{columns:2;column-gap:clamp(40px,5vw,90px);padding:clamp(30px,5vw,64px) var(--pad) clamp(40px,6vw,80px)}
-.g{break-inside:avoid;margin-bottom:clamp(24px,3vw,38px)}
-.g__head{display:flex;align-items:baseline;gap:12px;margin:0 0 8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.g__title{font-family:var(--amiri);font-size:clamp(21px,2.1vw,27px)}
-.g__lat{font-family:var(--plex);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);opacity:.85}
+.groups{columns:2;column-gap:clamp(36px,4.6vw,84px);background:var(--paper);color:#14110C;
+  margin:0 var(--pad) clamp(40px,6vw,84px);padding:clamp(24px,3.4vw,52px) clamp(20px,3vw,46px);
+  box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+.g{break-inside:avoid;margin-bottom:clamp(22px,2.6vw,34px)}
+.g__head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;padding-bottom:9px;border-bottom:1px solid rgba(20,17,12,.22)}
+.g__title{font-family:var(--amiri);font-size:clamp(21px,2.1vw,27px);color:#14110C}
+.g__lat{font-family:var(--plex);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A6A2E}
 .rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:14px 0;
-  border-bottom:1px solid rgba(244,238,227,.07);cursor:pointer;transition:background .18s}
-.row:hover{background:rgba(244,238,227,.035)}
-.row__name{font-family:var(--amiri);font-size:clamp(19px,1.75vw,23px);line-height:1.3}
-.row__desc{grid-column:1;font-size:14px;color:var(--paper-dim);line-height:1.5}
-.row__price{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:16px;color:var(--paper);font-feature-settings:"tnum" 1}
+.row{display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:baseline;padding:13px 0;
+  border-bottom:1px solid rgba(20,17,12,.12);cursor:pointer;transition:background .18s}
+.row:hover{background:rgba(20,17,12,.045)}
+.row__name{font-family:var(--amiri);font-size:clamp(19px,1.75vw,23px);line-height:1.3;color:#14110C}
+.row__desc{grid-column:1;font-size:14px;color:#5C5347;line-height:1.5}
+.row__price{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:16px;color:#14110C;font-feature-settings:"tnum" 1}
 .row:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media(max-width:760px){
   .groups{columns:1}
