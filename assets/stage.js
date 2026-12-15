@@ -83,7 +83,7 @@
     renderer.setPixelRatio(dpr);
     var scene = new THREE.Scene();
     var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    cam.position.set(0, 0.55, 5.2);
+    cam.position.set(0, 0.40, 5.7);
 
     scene.add(new THREE.AmbientLight(0xfff2e2, 1.15));
     var fill = new THREE.DirectionalLight(0xfff0dc, 1.5); fill.position.set(0.6, 2.4, 5.0); scene.add(fill);
@@ -92,38 +92,40 @@
     var rimLight = new THREE.PointLight(0xC9A46A, 26, 14); rimLight.position.set(-3.2, 1.8, 1.0); scene.add(rimLight);
 
     var group = new THREE.Group();
-    group.rotation.x = 0.34;          /* the plate tilts toward you, so you see its rim and depth */
+    group.rotation.x = 0.26;          /* about 15 degrees: enough to read the rim, not enough to smear the food */
     scene.add(group);
     var spinG = new THREE.Group();    /* the plate's own axis: the food turns, the ring stays */
     group.add(spinG);
 
     /* the brass ring */
     var ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.56, 0.036, 20, 128),
-      new THREE.MeshStandardMaterial({ color: 0xC9A46A, metalness: 0.95, roughness: 0.28, emissive: 0x2a1605 })
+      new THREE.TorusGeometry(1.12, 0.020, 16, 128),
+      new THREE.MeshStandardMaterial({ color: 0x8a7048, metalness: 0.9, roughness: 0.34, emissive: 0x140b03, transparent: true, opacity: 0.62 })
     );
+    ring.position.z = -0.5;
     group.add(ring);
 
     var ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(1.72, 0.006, 8, 128),
-      new THREE.MeshBasicMaterial({ color: 0xC9A46A, transparent: true, opacity: 0.35 })
+      new THREE.TorusGeometry(1.24, 0.004, 8, 128),
+      new THREE.MeshBasicMaterial({ color: 0xC9A46A, transparent: true, opacity: 0.16 })
     );
+    ring2.position.z = -0.5;
     group.add(ring2);
 
     /* the plate: body, rim, and the food raised on it */
     var plate = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.46, 1.30, 0.10, 80),
-      new THREE.MeshStandardMaterial({ color: 0x17130f, roughness: 0.55, metalness: 0.18 })
+      new THREE.CylinderGeometry(1.30, 1.19, 0.085, 80),
+      new THREE.MeshStandardMaterial({ color: 0x141110, roughness: 0.6, metalness: 0.14 })
     );
-    plate.position.y = -0.02;
+    plate.position.y = -0.028;
     group.add(plate);
 
     var plateRim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.46, 0.032, 10, 100),
-      new THREE.MeshStandardMaterial({ color: 0xC9A46A, metalness: 0.9, roughness: 0.34, emissive: 0x1a0e04 })
+      new THREE.TorusGeometry(1.285, 0.013, 8, 110),
+      new THREE.MeshStandardMaterial({ color: 0xE3C48C, metalness: 0.95, roughness: 0.16, emissive: 0x2a1c08 })
     );
     plateRim.rotation.x = Math.PI / 2;
-    plateRim.position.y = 0.03;
+    plateRim.position.y = 0.017;
     group.add(plateRim);
 
     /* contact shadow on the table under the plate */
@@ -136,7 +138,7 @@
       rg.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
       var t = new THREE.CanvasTexture(c);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 3.9),
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2),
         new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
       m.rotation.x = -Math.PI / 2;
       m.position.set(0.06, -0.10, 0.22);
@@ -145,23 +147,13 @@
     })();
 
     /* the food: the photo kept flat, the surface gently domed so light moves across it */
-    var foodGeo = new THREE.CircleGeometry(1.30, 96);
-    (function dome() {
-      var pos = foodGeo.attributes.position;
-      for (var v = 0; v < pos.count; v++) {
-        var x = pos.getX(v), y = pos.getY(v);
-        var r = Math.min(1, Math.sqrt(x * x + y * y) / 1.30);
-        pos.setZ(v, 0.20 * (1 - r * r));
-      }
-      pos.needsUpdate = true;
-      foodGeo.computeVertexNormals();
-    })();
+    var foodGeo = new THREE.CircleGeometry(1.06, 96);   /* the well: inside the rim, flat */
     var food = new THREE.Mesh(foodGeo, new THREE.MeshStandardMaterial({
       color: 0xffffff, roughness: 0.62, metalness: 0.04,
       emissive: 0xffffff, emissiveIntensity: 0.5, side: THREE.DoubleSide
     }));
     food.rotation.x = -Math.PI / 2;
-    food.position.y = 0.035;
+    food.position.y = 0.021;
     spinG.add(food);
 
     var loader = new THREE.TextureLoader();
@@ -289,7 +281,7 @@
       if (!drag) { targetSpin += velX * dt * 0.06; velX *= 0.94; targetSpin += 0.0007 * dt; }
       spin += (targetSpin - spin) * 0.09;
       spinG.rotation.y = spin;
-      group.rotation.x = 0.34 + Math.sin(now * 0.0004) * 0.02;
+      group.rotation.x = 0.26 + Math.sin(now * 0.0004) * 0.015;
       group.rotation.z = Math.sin(now * 0.0003) * 0.012;
       ring2.rotation.z = spin * 0.5;
       /* the ember light walks slowly round the plate, so the shading moves with it */
