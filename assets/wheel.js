@@ -72,10 +72,24 @@
              - (topPad + 10 + capGap + capH + (narrow ? 34 + hintH : 0) + tail);
     if (room > 140 && plateH > room) { plateH = room; base = plateH / AR; }
 
-    apexY = plateH * 0.5 + topPad;
-
-    /* a wide circle with a hard step: neighbours hang off both edges and drop away */
+    /* ---- no plate may ever overlap another ----
+       Every copy sits on one circle of radius R, so the chord between neighbours is
+       2R·sin(step/2) at every rotation. A plate's drawn radius is base·s/2, where s is the
+       scale the arc gives it (1 at the apex, 0.62 one step out, 0.53 two steps out). The
+       tightest pair is therefore apex↔neighbour: 1.96·R·sin(step/2) ≥ 0.81·base.
+       Grow the circle first (neighbours slide off the edges and fade), and only shrink the
+       plate if the circle has already been pushed as wide as the band allows. */
     R = narrow ? Math.max(W * 0.52, 170) : Math.max(W * 0.84, 700);
+    var Rcap = narrow ? W * 3.4 : W * 2.2;
+    var want = base, guard = 0;
+    for (guard = 0; guard < 8; guard++) {
+      var chord = 2 * R * Math.sin(step * Math.PI / 360);
+      var fit = (chord * 0.98) / 0.81;
+      if (fit >= want || R >= Rcap) { base = Math.min(want, Math.max(fit, want * 0.62)); break; }
+      R = Math.min(R * 1.2, Rcap);
+    }
+    plateH = base * AR;
+    apexY = plateH * 0.5 + topPad;
     degPerPx = step / Math.max(R * Math.sin(step * Math.PI / 180), 1);
 
     var discR = narrow ? Math.max(W * 0.70, 320) : Math.max(W * 0.44, 560);
