@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/wheel.css">
+<link rel="stylesheet" href="assets/film.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -52,20 +52,23 @@
       <h2 class="shead__title">المنيو</h2>
     </header>
 
-    <section class="wheel" id="wheel" data-ar="0.80" tabindex="0" aria-label="أطباق من الفحم — اسحب العجلة">
-      <div class="wheel__disc" id="wheelDisc" aria-hidden="true"></div>
-      <div class="wheel__stage" id="wheelStage"></div>
-      <div class="wheel__cap" id="wheelCap">
-        <div class="wheel__rule" aria-hidden="true"></div>
-        <h3 class="wheel__name" id="capName">مشويات مشكل</h3>
-        <div class="wheel__row">
-          <span class="wheel__price" id="capPrice">٦٥٠<i>جنيه</i></span>
-          <button class="wheel__cta" id="capCta" type="button" data-dish="mixed">شوف الطبق
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+    <section class="film" id="film" style="background-image:url(img/grill-poster.jpg)" aria-label="أطباقنا على الفحم">
+      <video class="film__v" id="filmV" autoplay muted loop playsinline preload="auto" poster="img/grill-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+      <span class="film__scrim" aria-hidden="true"></span>
+      <div class="film__in">
+        <p class="film__kick">من الفحم، على طول</p>
+        <h3 class="film__title">أربع أطباق على الفحم</h3>
+        <ul class="film__dishes">
+          <li><b>مشويات مشكل</b><span><em>٦٥٠</em><i>جنيه</i></span></li>
+          <li><b>كباب لحم</b><span><em>٣٢٠</em><i>جنيه</i></span></li>
+          <li><b>كفتة مشوية</b><span><em>٢٤٠</em><i>جنيه</i></span></li>
+          <li><b>فراخ مشوية</b><span><em>٢٦٠</em><i>جنيه</i></span></li>
+        </ul>
+        <div class="film__cta">
+          <a class="btn" href="https://wa.me/201229137671?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D9%86%D9%8A%D9%88%20%D8%AC%D9%85%D8%B1" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <p class="film__note">الأسعار للطبق، والطلب على واتساب.</p>
         </div>
       </div>
-      <p class="wheel__hint"><b>اسحب</b> لعرض الأطباق</p>
     </section>
 
     <div class="groups" id="groups"></div>
@@ -146,8 +149,19 @@
 
 <script src="assets/dishes.js" defer></script>
 <script src="assets/menu.js" defer></script>
-<script src="assets/wheel.js" defer></script>
-<script src="assets/wheelsprites.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script>
+(function(){var v=document.getElementById('filmV');if(!v)return;
+var mq=window.matchMedia?matchMedia('(max-width:640px)'):null;
+function pick(){return (mq&&mq.matches)?{src:'img/grill.mp4',poster:'img/grill-portrait-poster.jpg'}
+                                       :{src:'img/grill.mp4',poster:'img/grill-poster.jpg'};}
+var c=pick();
+v.setAttribute('poster',c.poster); v.src=c.src; v.load();
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return;}
+var p=v.play();if(p&&p.catch)p.catch(function(){});
+if(mq){var on=function(){var d=pick();if(v.getAttribute('src')!==d.src){v.setAttribute('poster',d.poster);v.src=d.src;v.load();var q=v.play();if(q&&q.catch)q.catch(function(){});}};
+ if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on);}
+})();
+</script>
 </body>
 </html>
