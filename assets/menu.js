@@ -2,7 +2,7 @@
 (function(){
   var D = window.GAMR_DISHES || {};
   var rail = document.getElementById('rail'), groups = document.getElementById('groups');
-  if (!rail || !groups) return;
+  if (!groups) return;
   var GROUPS = [
     { id:'charcoal', title:'من الفحم', lat:'Charcoal', ids:[
       ['kebab','لحمة بلدي مفرومة، على الفحم'],['ribs','ريش صغيرة، بتتشوي على نار هادية'],
@@ -14,18 +14,22 @@
       ['tahini','بالليمون'],['baba','باذنجان مشوي على الفحم'],['salad','طماطم وخيار وبصل'],
       ['warak','بالزيت والليمون'],['bread','من الفرن، طالع سخن']]}
   ];
-  var FEATURE = ['mixed','kebab','kofta','chicken'];
-  var big = D[FEATURE[0]];
-  var bigHTML = big ? '<button class="rail__hero" data-dish="'+FEATURE[0]+'" aria-label="'+big.name+'">'+
-      '<img src="img/wide-grill2.jpg" alt="'+big.alt+'" width="1600" height="685" loading="eager" decoding="async">'+
-      '<span class="rail__cap"><span class="rail__name">'+big.name+'</span><span class="rail__price">'+big.price+'</span></span></button>' : '';
-  var smallHTML = FEATURE.slice(1).map(function(id){
-    var d = D[id]; if (!d) return '';
-    return '<button class="rail__card" data-dish="'+id+'" aria-label="'+d.name+'">'+
-      '<img src="img/d/'+id+'-2.jpg" alt="'+d.alt+'" width="640" height="400" loading="lazy" decoding="async">'+
-      '<span class="rail__cap"><span class="rail__name">'+d.name+'</span><span class="rail__price">'+d.price+'</span></span></button>';
-  }).join('');
-  rail.innerHTML = bigHTML + '<div class="rail__row">' + smallHTML + '</div>';
+  /* the wheel (assets/wheel.js) is the photo front end now; the rail build stays
+     for any page that still carries #rail. */
+  if (rail) {
+    var FEATURE = ['mixed','kebab','kofta','chicken'];
+    var big = D[FEATURE[0]];
+    var bigHTML = big ? '<button class="rail__hero" data-dish="'+FEATURE[0]+'" aria-label="'+big.name+'">'+
+        '<img src="img/wide-grill2.jpg" alt="'+big.alt+'" width="1600" height="685" loading="eager" decoding="async">'+
+        '<span class="rail__cap"><span class="rail__name">'+big.name+'</span><span class="rail__price">'+big.price+'</span></span></button>' : '';
+    var smallHTML = FEATURE.slice(1).map(function(id){
+      var d = D[id]; if (!d) return '';
+      return '<button class="rail__card" data-dish="'+id+'" aria-label="'+d.name+'">'+
+        '<img src="img/d/'+id+'-2.jpg" alt="'+d.alt+'" width="640" height="400" loading="lazy" decoding="async">'+
+        '<span class="rail__cap"><span class="rail__name">'+d.name+'</span><span class="rail__price">'+d.price+'</span></span></button>';
+    }).join('');
+    rail.innerHTML = bigHTML + '<div class="rail__row">' + smallHTML + '</div>';
+  }
   function groupHTML(g){
     var rows = g.ids.map(function(p){
       var id=p[0], short=p[1], d=D[id]; if(!d) return '';
