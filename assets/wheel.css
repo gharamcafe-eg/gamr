@@ -7,7 +7,7 @@
 
 .wheel{position:relative;overflow:hidden;isolation:isolate;
   height:clamp(500px,64vh,700px);
-  background:radial-gradient(90% 60% at 50% 26%,rgba(199,154,70,.07) 0%,rgba(199,154,70,.02) 38%,rgba(0,0,0,0) 70%),radial-gradient(120% 80% at 50% 0%,#0E0B09 0%,#080706 58%,#0A0907 100%);
+  background:radial-gradient(90% 60% at 50% 26%,rgba(199,154,70,.07) 0%,rgba(199,154,70,.02) 38%,rgba(0,0,0,0) 70%),linear-gradient(to bottom,#0A0907 0%,#080706 14%,#080706 84%,#0A0907 100%);
   touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
 
 /* the disc: charcoal plate, brass hairline rim */
