@@ -788,7 +788,7 @@ ul{padding:0; margin:0; list-style:none}
     max-width:1240px;
     margin-inline:auto;
   }
-  .stage{height:clamp(440px, 68svh, 660px)}
+  .stage{height:clamp(430px, 62svh, 620px)}
   .stage__ticks{width:min(84%, 560px)}
   .order__head{display:block; margin-bottom:clamp(16px,2.4vw,28px)}
   .order__head .order__note{justify-self:start; margin-top:10px; max-width:44ch}
