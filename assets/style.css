@@ -79,7 +79,7 @@ i{font-style:normal}
 .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px);padding:0 var(--pad)}
 .rail__card{position:relative;display:block;border:0;padding:0;background:var(--ink2);cursor:pointer;overflow:hidden;
   text-align:start;color:inherit;font-family:inherit}
-.rail__card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.rail__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .rail__card:hover img{transform:scale(1.04)}
 .rail__cap{position:absolute;inset:auto 0 0 0;padding:16px 16px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
   background:linear-gradient(to top,rgba(10,9,7,.9),transparent)}
@@ -120,7 +120,7 @@ i{font-style:normal}
 /* ---------- craft ---------- */
 .craft{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,64px);align-items:center;
   padding:clamp(40px,5.4vw,80px) var(--pad);max-width:var(--max);margin:0 auto}
-.craft__media img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.craft__media img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .craft__body{border-inline-start:1px solid var(--line);padding-inline-start:clamp(18px,3vw,40px)}
 .craft__body p{color:var(--paper-dim);font-size:clamp(15px,1.15vw,17px);margin-top:14px;max-width:46ch}
 .craft__list{list-style:none;margin:26px 0 0;padding:0;max-width:46ch}
