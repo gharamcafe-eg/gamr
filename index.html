@@ -20,139 +20,57 @@
 </head>
 <body>
 
-<div class="veil" id="veil" aria-hidden="true"><span>جمر</span></div>
-
 <header class="top" id="top">
-  <div class="top__in">
-    <a class="mark" href="#top">
-      <span class="mark__word">جمر</span>
-      <span class="mark__rule" aria-hidden="true"></span>
-      <span class="mark__sub">شارع ٩ · المعادي</span>
-    </a>
-    <nav class="nav" aria-label="أقسام الموقع">
-      <a href="#menu">المنيو</a>
-      <a href="#craft">المطبخ</a>
-      <a href="#visit">زورونا</a>
-    </nav>
-  </div>
+  <a class="mark" href="#top"><span class="mark__word">جمر</span></a>
+  <nav class="nav" aria-label="أقسام الموقع">
+    <a href="#menu">المنيو</a>
+    <a href="#craft">المطبخ</a>
+    <a href="#visit">زورونا</a>
+  </nav>
+  <a class="pill" href="https://wa.me/201229137671?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%AC%D9%85%D8%B1" target="_blank" rel="noopener">اطلب</a>
 </header>
 
 <main>
 
   <section class="hero">
-    <div class="hero__text wrap">
-      <p class="eyebrow">Charcoal grill &nbsp;·&nbsp; Maadi, Cairo</p>
-      <h1 class="statement">
-        <span class="statement__a">نار هادية وفحم بلدي،</span>
-        <span class="statement__b">ولحمة تستاهل.</span>
-      </h1>
-      <div class="hero__row">
-        <div class="hero__act">
-          <p class="hero__lede">كباب وريش وطواجن على الفحم في شارع ٩. بنفتح ١ الضهر، والقعدة آخرها ٢ بالليل.</p>
-          <a class="btn" href="https://wa.me/201229137671?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%AC%D9%85%D8%B1" target="_blank" rel="noopener">
-          <span>اطلب على واتساب</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-          </a>
-        </div>
-        <div class="hero__meta">
-          <span class="micro">المواعيد</span>
-          <span class="hero__hours">١ الضهر – ٢ بالليل</span>
-        </div>
-      </div>
+    <picture>
+      <source media="(max-width: 720px)" srcset="img/platter.jpg">
+      <img class="hero__img" src="img/platter.jpg" alt="صينية مشويات على الفحم: كباب وريش وكفتة مع عيش وسلطة" width="1500" height="1050" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero__in">
+      <h1 class="statement"><span>نار هادية وفحم بلدي،</span><span>ولحمة تستاهل.</span></h1>
+      <p class="hero__lede">كباب وريش وطواجن على الفحم في شارع ٩. بنفتح ١ الضهر، والقعدة آخرها ٢ بالليل.</p>
+      <a class="btn" href="https://wa.me/201229137671?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%AC%D9%85%D8%B1" target="_blank" rel="noopener">اطلب على واتساب</a>
     </div>
-
-    <figure class="hero__band">
-      <picture>
-        <source media="(max-width: 720px)" srcset="img/hero-tall.jpg">
-        <img src="img/hero-wide.jpg" alt="لحمة بتتشوي على الفحم والنار طالعة منها" width="1920" height="1080" fetchpriority="high" decoding="async">
-      </picture>
-      <span class="band__shade" aria-hidden="true"></span>
-      <canvas class="embers" id="embers" aria-hidden="true"></canvas>
-      <figcaption class="callout callout--a">
-        <i aria-hidden="true"></i>
-        <span class="callout__t">فحم بلدي</span>
-        <span class="callout__s">Charcoal</span>
-      </figcaption>
-      <figcaption class="callout callout--b">
-        <i aria-hidden="true"></i>
-        <span class="callout__t">ريش ضاني</span>
-        <span class="callout__s">Lamb chops</span>
-      </figcaption>
-      <div class="hero__cue" aria-hidden="true"><span></span>المنيو تحت</div>
-    </figure>
-
+    <span class="hero__fade" aria-hidden="true"></span>
   </section>
 
-  <section class="intro wrap">
-    <p class="intro__line" data-reveal>إحنا مش بنعمل حاجة جديدة. بنعمل حاجة واحدة صح: لحمة على فحم بلدي، ونار مش بتتسرّع.</p>
-    <ul class="strip" data-reveal>
-      <li>كباب</li><li>ريش</li><li>كفتة</li><li>طواجن</li><li>حمام</li><li>ملوخية</li>
-    </ul>
-  </section>
+  <p class="strip">شارع ٩، المعادي <i aria-hidden="true">·</i> ١ الضهر – ٢ بالليل <i aria-hidden="true">·</i> توصيل المعادي ودار السلام</p>
 
   <section class="menu" id="menu">
-    <div class="wrap">
-      <header class="shead">
-        <h2 class="shead__title">المنيو</h2>
-        <p class="shead__note">الأسعار بالجنيه، ومضاف عليها ١٢٪ خدمة.</p>
-      </header>
+    <header class="shead">
+      <h2 class="shead__title">المنيو</h2>
+      <p class="shead__note">الأسعار بالجنيه، ومضاف عليها ١٢٪ خدمة. دوس على أي طبق تشوف صورته وتفاصيله.</p>
+    </header>
 
-      <div class="menu__grid">
-        <section class="mgroup" data-reveal>
-          <h3 class="mgroup__title"><span>من الفحم</span><i aria-hidden="true"></i></h3>
-          <ul class="dishes">
-            <li class="dish" data-dish="kebab" role="button" tabindex="0"><img class="dish__img" src="img/dishes/kebab.jpg" alt="كباب لحم" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">كباب لحم</p><p class="dish__desc">لحمة بلدي مفرومة، على الفحم</p></div><span class="dish__price">٣٢٠</span></li>
-            <li class="dish" data-dish="ribs" role="button" tabindex="0"><img class="dish__img" src="img/dishes/ribs.jpg" alt="ريش ضاني" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">ريش ضاني</p><p class="dish__desc">ريش صغيرة، بتتشوي على نار هادية</p></div><span class="dish__price">٤٢٠</span></li>
-            <li class="dish" data-dish="kofta" role="button" tabindex="0"><img class="dish__img" src="img/dishes/kofta.jpg" alt="كفتة مشوية" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">كفتة مشوية</p><p class="dish__desc">بالبهارات والطماطم</p></div><span class="dish__price">٢٤٠</span></li>
-            <li class="dish" data-dish="chicken" role="button" tabindex="0"><img class="dish__img" src="img/dishes/chicken.jpg" alt="فراخ مشوية" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">فراخ مشوية</p><p class="dish__desc">متبّلة ليلة كاملة قبل الشوي</p></div><span class="dish__price">٢٦٠</span></li>
-            <li class="dish" data-dish="mixed" role="button" tabindex="0"><img class="dish__img" src="img/dishes/mixed.jpg" alt="مشويات مشكل" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">مشويات مشكل</p><p class="dish__desc">كباب وريش وكفتة، تكفي اتنين</p></div><span class="dish__price">٦٥٠</span></li>
-          </ul>
-        </section>
+    <div class="rail" id="rail"></div>
 
-        <section class="mgroup" data-reveal>
-          <h3 class="mgroup__title"><span>من الطواجن</span><i aria-hidden="true"></i></h3>
-          <ul class="dishes">
-            <li class="dish" data-dish="bamya" role="button" tabindex="0"><img class="dish__img" src="img/dishes/bamya.jpg" alt="طاجن بامية باللحمة" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">طاجن بامية باللحمة</p><p class="dish__desc">على نار هادية</p></div><span class="dish__price">٢٦٠</span></li>
-            <li class="dish" data-dish="tagine" role="button" tabindex="0"><img class="dish__img" src="img/dishes/tagine.jpg" alt="طاجن بطاطس باللحمة" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">طاجن بطاطس باللحمة</p><p class="dish__desc">بطاطس وبهارات وشوية صلصة</p></div><span class="dish__price">٢٤٠</span></li>
-            <li class="dish" data-dish="molokhia" role="button" tabindex="0"><img class="dish__img" src="img/dishes/molokhia.jpg" alt="ملوخية بالفراخ" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">ملوخية بالفراخ</p><p class="dish__desc">مع أرز وسلطة</p></div><span class="dish__price">٢٠٠</span></li>
-          </ul>
-        </section>
-
-        <section class="mgroup" data-reveal>
-          <h3 class="mgroup__title"><span>المقبلات والعيش</span><i aria-hidden="true"></i></h3>
-          <ul class="dishes">
-            <li class="dish" data-dish="tahini" role="button" tabindex="0"><img class="dish__img" src="img/dishes/tahini.jpg" alt="طحينة" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">طحينة</p><p class="dish__desc">بالليمون</p></div><span class="dish__price">٤٠</span></li>
-            <li class="dish" data-dish="baba" role="button" tabindex="0"><img class="dish__img" src="img/dishes/baba.jpg" alt="بابا غنوج" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">بابا غنوج</p><p class="dish__desc">باذنجان مشوي على الفحم</p></div><span class="dish__price">٦٠</span></li>
-            <li class="dish" data-dish="salad" role="button" tabindex="0"><img class="dish__img" src="img/dishes/salad.jpg" alt="سلطة بلدي" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">سلطة بلدي</p><p class="dish__desc">طماطم وخيار وبصل</p></div><span class="dish__price">٤٥</span></li>
-            <li class="dish" data-dish="warak" role="button" tabindex="0"><img class="dish__img" src="img/dishes/warak.jpg" alt="ورق عنب" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">ورق عنب</p><p class="dish__desc">بالزيت والليمون</p></div><span class="dish__price">١٢٠</span></li>
-            <li class="dish" data-dish="bread" role="button" tabindex="0"><img class="dish__img" src="img/dishes/bread.jpg" alt="عيش بلدي" width="240" height="300" loading="lazy" decoding="async"><div><p class="dish__name">عيش بلدي</p><p class="dish__desc">من الفرن، طالع سخن</p></div><span class="dish__price">١٥</span></li>
-          </ul>
-        </section>
-
-      </div>
-    </div>
+    <div class="groups" id="groups"></div>
   </section>
 
-  <section class="band">
-    <figure class="band__fig">
-      <img src="img/platter.jpg" alt="صينية مشويات مشكل على حجر أسود" width="1500" height="1050" loading="lazy" decoding="async">
-      <figcaption class="band__cap">
-        <span class="micro">من الفحم</span>
-        <strong>مشويات مشكل، تكفي اتنين</strong>
-      </figcaption>
-    </figure>
-  </section>
-
+  <figure class="band">
+    <img src="img/hero-wide.jpg" alt="ريش ولحمة بتتشوي على فحم بلدي والنار طالعة منها" width="1920" height="1080" loading="lazy" decoding="async">
+    <figcaption><strong>من الفحم، على طول</strong><span>ريش ضاني · كباب لحم · كفتة</span></figcaption>
+  </figure>
 
   <section class="craft" id="craft">
-    <figure class="craft__media" data-reveal>
-      <img src="img/craft2.jpg" alt="لحمة وريش بتتشوي على شبكة فوق الفحم" width="1100" height="1400" loading="lazy" decoding="async">
+    <figure class="craft__media">
+      <img src="img/craft2.jpg" alt="ريش بتتشوي على شبكة فوق الفحم" width="1100" height="1400" loading="eager" decoding="async">
     </figure>
     <div class="craft__body">
-      <h2 class="h2" data-reveal>النار هي اللي بتطبخ.</h2>
-      <p data-reveal>بنشوي على فحم بلدي، والطواجن بتقعد على نار هادية لحد ما تستوي من غير ما تتكسّر. مفيش استعجال، ومفيش حاجة بتتغطى عشان تخلص بسرعة.</p>
-      <p data-reveal>العيش بيتخبز في الفرن كل شوية عشان يوصل سخن، والمطبخ بيبدأ ٩ الصبح والأوردرات بتطلع من ١ الضهر.</p>
-      <p class="micro micro--rule" data-reveal>المطبخ ٩ الصبح &nbsp;·&nbsp; الأوردرات من ١ الضهر</p>
+      <h2 class="h2">النار هي اللي بتطبخ.</h2>
+      <p>بنشوي على فحم بلدي، والطواجن بتقعد على نار هادية لحد ما تستوي من غير ما تتكسّر. مفيش استعجال، ومفيش حاجة بتتغطى عشان تخلص بسرعة.</p>
+      <p>العيش بيتخبز في الفرن كل شوية عشان يوصل سخن، والمطبخ بيبدأ ٩ الصبح والأوردرات بتطلع من ١ الضهر.</p>
     </div>
   </section>
 
@@ -160,80 +78,61 @@
     <figure class="visit__band">
       <img src="img/interior.jpg" alt="قعدة المطعم من جوه" width="1500" height="860" loading="lazy" decoding="async">
     </figure>
-    <div class="visit__in wrap">
+    <div class="visit__in">
       <div class="visit__addr">
-        <h2 class="addr" data-reveal>شارع ٩،<br>المعادي</h2>
-        <p class="micro" data-reveal>المعادي، القاهرة &nbsp;·&nbsp; <a class="tlink" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">الطريق على الخريطة</a></p>
+        <h2 class="addr">شارع ٩،<br>المعادي</h2>
+        <a class="tlink" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">الطريق على الخريطة</a>
       </div>
-      <div class="visit__meta">
-        <dl class="hours" data-reveal>
-          <div><dt>السبت – الأربع</dt><dd>١ الضهر – ٢ بالليل</dd></div>
-          <div><dt>الخميس</dt><dd>١ الضهر – ٣ بالليل</dd></div>
-          <div><dt>الجمعة</dt><dd>٢ الضهر – ٢ بالليل</dd></div>
-        </dl>
-        <p class="micro micro--rule" data-reveal>توصيل: المعادي، دار السلام، وحدائق المعادي. أقل أوردر ٣٠٠ جنيه، وبيوصل في حدود ٤٥ دقيقة.</p>
-      </div>
+      <dl class="hours">
+        <div><dt>السبت – الأربع</dt><dd>١ الضهر – ٢ بالليل</dd></div>
+        <div><dt>الخميس</dt><dd>١ الضهر – ٣ بالليل</dd></div>
+        <div><dt>الجمعة</dt><dd>٢ الضهر – ٢ بالليل</dd></div>
+      </dl>
+      <p class="visit__deliv">توصيل المعادي، دار السلام، وحدائق المعادي. أقل أوردر ٣٠٠ جنيه، وبيوصل في حدود ٤٥ دقيقة.</p>
     </div>
   </section>
 
   <section class="close">
     <img class="close__bg" src="img/hero-wide.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="close__in">
-      <h2 class="close__line" data-reveal>خد لك طربيزة،<br>أو خلّينا نوصّلك.</h2>
-      <a class="btn btn--lg" href="https://wa.me/201229137671?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%AC%D9%85%D8%B1" target="_blank" rel="noopener" data-reveal>
-        <span>اطلب على واتساب</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-      </a>
-      <p class="micro" data-reveal>بنرد في أقل من ٥ دقايق في وقت الخدمة</p>
+      <h2 class="close__line">خد لك طربيزة،<br>أو خلّينا نوصّلك.</h2>
+      <a class="btn btn--lg" href="https://wa.me/201229137671?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%AC%D9%85%D8%B1" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <p class="micro">بنرد في أقل من ٥ دقايق في وقت الخدمة</p>
     </div>
   </section>
-
 </main>
 
 <footer class="foot">
-  <div class="foot__in wrap">
-    <span class="foot__mark">جمر</span>
-    <span class="foot__thanks">شكراً لزيارتنا</span>
-    <span class="foot__cred">صور توضيحية من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &nbsp;·&nbsp; © ٢٠٢٦ جمر</span>
-  </div>
+  <span class="foot__mark">جمر</span>
+  <span class="foot__links"><a href="#menu">المنيو</a><a href="#craft">المطبخ</a><a href="#visit">زورونا</a></span>
+  <span class="foot__cred">صور توضيحية من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · © ٢٠٢٦ جمر</span>
 </footer>
 
-
-<!-- one dish, opened -->
-<div class="sheet" id="sheet" aria-hidden="true">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" aria-hidden="true">
   <div class="sheet__scrim" data-close></div>
-  <article class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="shName">
-    <button class="sheet__close" data-close aria-label="اقفل">
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-    </button>
-    <div class="sheet__media">
-      <div class="px" id="px">
-        <img class="px__bg" id="pxBg" src="" alt="" aria-hidden="true" decoding="async">
-        <img class="px__fg" id="pxFg" src="" alt="" decoding="async">
-      </div>
-      <div class="gallery" id="gallery">
-        <button class="gallery__dot is-on" data-shot="0" aria-label="الصورة الأولى"></button>
-        <button class="gallery__dot" data-shot="1" aria-label="الصورة التانية"></button>
-      </div>
+  <div class="sheet__panel" role="document">
+    <button class="sheet__close sheet__x" data-close aria-label="إغلاق">✕</button>
+    <div class="px" id="px">
+      <img class="px__bg" id="pxBg" alt="" aria-hidden="true">
+      <img class="px__fg" id="pxFg" alt="">
     </div>
+    <div class="gallery" id="gallery"><button class="dot is-on" data-shot="0" aria-label="صورة ١"></button><button class="dot" data-shot="1" aria-label="صورة ٢"></button></div>
     <div class="sheet__body">
-      <p class="micro" id="shKicker"></p>
+      <p class="sheet__kicker" id="shKicker"></p>
       <h2 class="sheet__name" id="shName"></h2>
       <p class="sheet__desc" id="shDesc"></p>
-      <dl class="facts">
-        <div><dt>اللي جوّاه</dt><dd id="shItems"></dd></div>
+      <dl class="sheet__facts">
+        <div><dt>المكونات</dt><dd id="shItems"></dd></div>
         <div><dt>يكفي</dt><dd id="shServes"></dd></div>
-        <div><dt>السعر</dt><dd class="facts__price" id="shPrice"></dd></div>
+        <div><dt>السعر</dt><dd id="shPrice"></dd></div>
       </dl>
-      <a class="btn btn--lg sheet__cta" id="shCta" href="#" target="_blank" rel="noopener">
-        <span>اطلب على واتساب</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-      </a>
+      <a class="btn btn--wide" id="shCta" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
     </div>
-  </article>
+  </div>
 </div>
 
 <script src="assets/dishes.js" defer></script>
+<script src="assets/menu.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

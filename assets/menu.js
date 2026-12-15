@@ -1,0 +1,33 @@
+/* builds the photo rail and the printed menu from dishes.js */
+(function(){
+  var D = window.GAMR_DISHES || {};
+  var rail = document.getElementById('rail'), groups = document.getElementById('groups');
+  if (!rail || !groups) return;
+  var GROUPS = [
+    { id:'charcoal', title:'من الفحم', lat:'Charcoal', ids:[
+      ['kebab','لحمة بلدي مفرومة، على الفحم'],['ribs','ريش صغيرة، بتتشوي على نار هادية'],
+      ['kofta','بالبهارات والطماطم'],['chicken','متبّلة ليلة كاملة قبل الشوي'],
+      ['mixed','كباب وريش وكفتة، تكفي اتنين']]},
+    { id:'tagine', title:'من الطواجن', lat:'Tagine', ids:[
+      ['bamya','على نار هادية'],['tagine','بطاطس وبهارات وشوية صلصة'],['molokhia','مع أرز وسلطة']]},
+    { id:'mezze', title:'المقبلات والعيش', lat:'Mezze', ids:[
+      ['tahini','بالليمون'],['baba','باذنجان مشوي على الفحم'],['salad','طماطم وخيار وبصل'],
+      ['warak','بالزيت والليمون'],['bread','من الفرن، طالع سخن']]}
+  ];
+  var FEATURE = ['mixed','ribs','kebab'];
+  rail.innerHTML = FEATURE.map(function(id){
+    var d = D[id]; if (!d) return '';
+    return '<button class="rail__card" data-dish="'+id+'" aria-label="'+d.name+'">'+
+      '<img src="img/dishes/'+id+'.jpg" alt="'+d.alt+'" width="480" height="600" loading="'+(id==='mixed'?'eager':'lazy')+'" decoding="async">'+
+      '<span class="rail__cap"><span class="rail__name">'+d.name+'</span><span class="rail__price">'+d.price+'</span></span></button>';
+  }).join('');
+  groups.innerHTML = GROUPS.map(function(g){
+    var rows = g.ids.map(function(p){
+      var id=p[0], short=p[1], d=D[id]; if(!d) return '';
+      return '<li class="row" data-dish="'+id+'" role="button" tabindex="0">'+
+        '<span class="row__name">'+d.name+'</span><span class="row__price">'+d.price+'</span>'+
+        '<span class="row__desc">'+short+'</span></li>';
+    }).join('');
+    return '<section class="g"><h3 class="g__head"><span class="g__title">'+g.title+'</span><span class="g__lat">'+g.lat+'</span></h3><ul class="rows">'+rows+'</ul></section>';
+  }).join('');
+})();
