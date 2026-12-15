@@ -257,3 +257,137 @@
   paint();
   if (fine.addEventListener) fine.addEventListener('change', paint);
 })();
+
+/* ---------- one dish, opened ----------
+   A row in the menu opens that dish: its photo with depth, its facts, its price,
+   one brass order button. Nothing loads until a dish is opened. */
+(function () {
+  'use strict';
+  var DATA = window.GAMR_DISHES || {};
+  var sheet = document.getElementById('sheet');
+  if (!sheet) return;
+
+  var px = document.getElementById('px');
+  var pxBg = document.getElementById('pxBg');
+  var pxFg = document.getElementById('pxFg');
+  var gallery = document.getElementById('gallery');
+  var elKicker = document.getElementById('shKicker');
+  var elName = document.getElementById('shName');
+  var elDesc = document.getElementById('shDesc');
+  var elItems = document.getElementById('shItems');
+  var elServes = document.getElementById('shServes');
+  var elPrice = document.getElementById('shPrice');
+  var elCta = document.getElementById('shCta');
+  var closeBtn = sheet.querySelector('.sheet__close');
+  var lastFocus = null, current = null;
+
+  function orderLink(name) {
+    return 'https://wa.me/201229137671?text=' + encodeURIComponent('أهلاً، عايز أطلب ' + name + ' من جمر');
+  }
+
+  function setShot(n) {
+    if (!current) return;
+    var src = current.photos[n] || current.photos[0];
+    pxBg.src = src;
+    pxFg.src = src;
+    pxFg.alt = current.alt || current.name;
+    Array.prototype.forEach.call(gallery.children, function (d, k) {
+      d.classList.toggle('is-on', k === n);
+    });
+  }
+
+  function open(id) {
+    var d = DATA[id];
+    if (!d) return;
+    current = d;
+    lastFocus = document.activeElement;
+    elKicker.textContent = d.kicker;
+    elName.textContent = d.name;
+    elDesc.textContent = d.desc;
+    elItems.textContent = d.items.join('، ');
+    elServes.textContent = d.serves;
+    elPrice.textContent = d.price;
+    elCta.href = orderLink(d.name);
+    setShot(0);
+    sheet.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('is-locked');
+    document.body.classList.add('is-locked');
+    sheet.querySelector('.sheet__panel').scrollTop = 0;
+    closeBtn.focus({ preventScroll: true });
+    if (window.numWrap) window.numWrap(sheet);
+  }
+
+  function close() {
+    sheet.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('is-locked');
+    document.body.classList.remove('is-locked');
+    px.style.removeProperty('--fx'); px.style.removeProperty('--fy');
+    px.style.removeProperty('--bx'); px.style.removeProperty('--by');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (e) {
+    var row = e.target.closest ? e.target.closest('[data-dish]') : null;
+    if (row) { e.preventDefault(); open(row.getAttribute('data-dish')); return; }
+    if (e.target.closest && e.target.closest('[data-close]')) { e.preventDefault(); close(); return; }
+    var dot = e.target.closest ? e.target.closest('[data-shot]') : null;
+    if (dot) setShot(parseInt(dot.getAttribute('data-shot'), 10) || 0);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('is-open')) { close(); return; }
+    var row = e.target.closest ? e.target.closest('[data-dish]') : null;
+    if (row && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      open(row.getAttribute('data-dish'));
+    }
+  });
+
+  /* depth on the photograph: the dish drifts a few pixels off its background
+     under the finger, and settles back when you let go. */
+  var target = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, raf = 0, live = false;
+
+  function paint() {
+    pos.x += (target.x - pos.x) * 0.12;
+    pos.y += (target.y - pos.y) * 0.12;
+    px.style.setProperty('--fx', (pos.x * 1.7).toFixed(2));
+    px.style.setProperty('--fy', (pos.y * 1.7).toFixed(2));
+    px.style.setProperty('--bx', (pos.x * 0.5).toFixed(2));
+    px.style.setProperty('--by', (pos.y * 0.5).toFixed(2));
+    var moving = Math.abs(target.x - pos.x) > 0.05 || Math.abs(target.y - pos.y) > 0.05 || target.x !== 0 || target.y !== 0;
+    if (moving) { raf = requestAnimationFrame(paint); }
+    else { live = false; px.classList.remove('is-live'); raf = 0; }
+  }
+
+  function kick() {
+    if (live) return;
+    live = true; px.classList.add('is-live');
+    raf = requestAnimationFrame(paint);
+  }
+
+  px.addEventListener('pointermove', function (e) {
+    var r = px.getBoundingClientRect();
+    target.x = ((e.clientX - r.left) / r.width - 0.5) * -16;
+    target.y = ((e.clientY - r.top) / r.height - 0.5) * -12;
+    kick();
+  });
+  function rest() { target.x = 0; target.y = 0; kick(); }
+  px.addEventListener('pointerleave', rest);
+  px.addEventListener('pointercancel', rest);
+  px.addEventListener('pointerup', function () { setTimeout(rest, 900); });
+
+  /* a swipe across the photo moves to the other shot */
+  var sx = null;
+  px.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  px.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) {
+      var on = Array.prototype.findIndex.call(gallery.children, function (d) { return d.classList.contains('is-on'); });
+      setShot(dx < 0 ? Math.min(on + 1, 1) : Math.max(on - 1, 0));
+    }
+    sx = null;
+  }, { passive: true });
+})();
