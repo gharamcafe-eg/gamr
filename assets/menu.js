@@ -39,7 +39,7 @@
     }).join('');
     return '<section class="g"><h3 class="g__head"><span class="g__title">'+g.title+'</span><span class="g__lat">'+g.lat+'</span></h3><ul class="rows">'+rows+'</ul></section>';
   }
-  var NOTE = '<div class="g__note"><b>قبل ما تطلب</b><span>الأسعار بالجنيه، ومضاف عليها ١٢٪ خدمة</span><span>أقل أوردر ٣٠٠ جنيه · توصيل المعادي، دار السلام، وحدائق المعادي</span><span>الطلب على واتساب من ١ الضهر لحد ٢ بالليل</span></div>';
+  var NOTE = '<div class="g__note"><b>قبل ما تطلب</b><span>الأسعار بالجنيه، ومضاف عليها ١٢٪ خدمة</span></div>';
   groups.innerHTML =
     '<div class="gcol">' + groupHTML(GROUPS[0]) + groupHTML(GROUPS[1]) + '</div>' +
     '<div class="gcol">' + groupHTML(GROUPS[2]) + NOTE + '</div>';
