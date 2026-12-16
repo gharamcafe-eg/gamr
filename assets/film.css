@@ -1,4 +1,5 @@
-.film{position:relative;margin:0;overflow:hidden;background:var(--ink) no-repeat center/cover;isolation:isolate}
+.film{position:relative;margin:0;overflow:hidden;background:var(--ink) no-repeat center/cover;isolation:isolate;background-image:url(../img/turntable-poster.jpg)}
+@media (min-width:641px){.film{background-image:url(../img/turntable-poster-2880.jpg)}}
 .film__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%;
   filter:saturate(1.06) contrast(1.04) brightness(.9)}
 .film__scrim{position:absolute;inset:0;pointer-events:none;background:
