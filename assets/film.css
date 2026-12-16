@@ -19,8 +19,12 @@
 .film__note{margin:0;font-size:12px;color:var(--paper-dim)}
 @media (prefers-reduced-motion:reduce){.film__v{display:none}}
 @media (max-width:640px){
-  .film__v{object-position:50% 50%;filter:saturate(1.22) contrast(1.07) brightness(1.04)}
-  .film__in{min-height:70vh;gap:12px;padding:22px 20px 26px}
+  .film{background-image:none!important;background:var(--ink);padding-top:16px}
+  .film__v{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;display:block;
+    object-fit:cover;object-position:50% 50%;filter:saturate(1.1) contrast(1.05) brightness(1.0)}
+  .film__scrim{position:absolute;top:16px;left:0;right:0;bottom:auto;height:calc((100vw) * 0.5625);
+    background:linear-gradient(to top,rgba(10,9,7,1) 0%,rgba(10,9,7,.55) 14%,rgba(10,9,7,.10) 40%,rgba(10,9,7,0) 64%)}
+  .film__in{position:relative;z-index:1;min-height:0;gap:12px;padding:20px 20px 30px;background:var(--ink)}
   .film__title{font-size:26px;line-height:1.25}
   .film__dishes{display:block;width:100%;margin:8px 0 2px}
   .film__dishes li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;

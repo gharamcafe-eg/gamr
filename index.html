@@ -52,8 +52,8 @@
       <h2 class="shead__title">المنيو</h2>
     </header>
 
-    <section class="film" id="film" style="background-image:url(img/grill-poster.jpg)" aria-label="أطباقنا على الفحم">
-      <video class="film__v" id="filmV" autoplay muted loop playsinline preload="auto" poster="img/grill-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+    <section class="film" id="film" style="background-image:url(img/turntable-poster.jpg)" aria-label="أطباقنا على الفحم">
+      <video class="film__v" id="filmV" autoplay muted loop playsinline preload="auto" poster="img/turntable-poster.jpg" aria-hidden="true" tabindex="-1"></video>
       <span class="film__scrim" aria-hidden="true"></span>
       <div class="film__in">
         <p class="film__kick">من الفحم، على طول</p>
@@ -153,8 +153,7 @@
 <script>
 (function(){var v=document.getElementById('filmV');if(!v)return;
 var mq=window.matchMedia?matchMedia('(max-width:640px)'):null;
-function pick(){return (mq&&mq.matches)?{src:'img/grill.mp4',poster:'img/grill-portrait-poster.jpg'}
-                                       :{src:'img/grill.mp4',poster:'img/grill-poster.jpg'};}
+function pick(){return {src:'img/turntable.mp4',poster:'img/turntable-poster.jpg'};}
 var c=pick();
 v.setAttribute('poster',c.poster); v.src=c.src; v.load();
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return;}
